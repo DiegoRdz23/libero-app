@@ -1,0 +1,156 @@
+<style>
+  .fila { display:flex; flex-wrap:wrap; gap:28px; justify-content:center; margin-top:18px; }
+  .tel { width:250px; border:10px solid #1e1e24; border-radius:30px; background:#f6f7fb; color:#1c1c22; overflow:hidden; font:13px/1.35 system-ui, sans-serif; display:flex; flex-direction:column; height:520px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  .tel .top { padding:14px 14px 8px; font-weight:700; font-size:15px; }
+  .tel .cuerpo { flex:1; padding:0 12px; overflow:hidden; }
+  .tel .tabs { display:flex; justify-content:space-around; border-top:1px solid #dde; background:#fff; padding:8px 0; font-size:10px; color:#889; }
+  .tel .tabs b { color:#2563eb; }
+  .tarjeta { background:#fff; border-radius:12px; padding:10px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .etq { font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:#889; margin-bottom:4px; }
+  .partido { display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #eef; }
+  .g { color:#16a34a; font-weight:700; } .p { color:#dc2626; font-weight:700; }
+  .avs { display:flex; gap:6px; flex-wrap:wrap; }
+  .av { width:34px; height:34px; border-radius:50%; background:#dbe4ff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; }
+  .marcador { position:relative; height:330px; background:#fff; border-radius:12px; margin-top:4px; }
+  .eq { position:absolute; text-align:center; width:120px; }
+  .eq .nom { font-size:12px; font-weight:600; }
+  .eq .pts { font-size:54px; font-weight:800; line-height:1; margin:4px 0 8px; }
+  .btn { display:block; border:none; border-radius:10px; color:#fff; font-weight:700; padding:9px; width:100%; font-size:12px; }
+  .azul { background:#2563eb; } .rojo { background:#dc2626; }
+  .hoja { position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:16px 16px 0 0; padding:12px; box-shadow:0 -4px 16px rgba(0,0,0,.18); }
+  .jug { display:flex; gap:8px; align-items:center; padding:5px 4px; border-bottom:1px solid #eef; }
+  .seg { display:flex; background:#e6e8f0; border-radius:9px; padding:3px; margin-bottom:10px; font-size:11px; }
+  .seg span { flex:1; text-align:center; padding:5px; border-radius:7px; }
+  .seg .on { background:#fff; font-weight:700; }
+  .pie { text-align:center; font-size:12px; margin-top:10px; color:#555; max-width:250px; }
+</style>
+
+<h2>Así entendí las 4 pantallas</h2>
+<p class="subtitle">Es un boceto para que digas qué sí y qué no; los colores todavía no importan. Los nombres y números son de ejemplo.</p>
+
+<div class="fila">
+
+  <!-- 1. INICIO -->
+  <div>
+    <div class="tel">
+      <div class="top">Halcones FIME</div>
+      <div class="cuerpo">
+        <div class="tarjeta" style="background:#2563eb;color:#fff">
+          <div class="etq" style="color:#c7d6ff">Próximo entrenamiento · Hoy 18:00</div>
+          <b>Recepción y saque</b><br><span style="font-size:11px">90 min · 4 ejercicios</span>
+        </div>
+        <div class="tarjeta">
+          <div class="etq">Últimos 5 partidos</div>
+          <div class="partido"><span>vs Tigres</span><span class="g">G 3-1</span></div>
+          <div class="partido"><span>vs Lobos</span><span class="p">P 1-3</span></div>
+          <div class="partido"><span>vs Águilas</span><span class="g">G 3-0</span></div>
+          <div class="partido"><span>vs Pumas</span><span class="g">G 3-2</span></div>
+          <div class="partido" style="border:none"><span>vs Borregos</span><span class="p">P 0-3</span></div>
+        </div>
+        <div class="tarjeta">
+          <div class="etq">Roster (12)</div>
+          <div class="avs"><div class="av">1</div><div class="av">4</div><div class="av">7</div><div class="av">9</div><div class="av">10</div><div class="av">12</div><div class="av" style="background:#fde68a">L</div></div>
+        </div>
+      </div>
+      <div class="tabs"><b>Inicio</b><span>Marcador</span><span>Estadísticas</span><span>Entrenos</span></div>
+    </div>
+    <p class="pie"><b>1. Inicio:</b> el próximo entrenamiento (dice "Hoy" o "Mañana"), los últimos 5 partidos y el roster.</p>
+  </div>
+
+  <!-- 2. MARCADOR -->
+  <div>
+    <div class="tel">
+      <div class="top">Set 2 · Sets 1 – 0</div>
+      <div class="cuerpo">
+        <div class="marcador">
+          <div class="eq" style="left:8px;top:12px">
+            <div class="nom">Halcones FIME</div>
+            <div class="pts" style="color:#2563eb">14</div>
+            <button class="btn azul">+ Punto nuestro</button>
+          </div>
+          <div class="eq" style="right:8px;bottom:12px">
+            <div class="nom">Tigres (rival)</div>
+            <div class="pts" style="color:#dc2626">11</div>
+            <button class="btn rojo">+ Punto rival</button>
+          </div>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;color:#889">↩ Deshacer</div>
+        </div>
+      </div>
+      <div class="tabs"><span>Inicio</span><b>Marcador</b><span>Estadísticas</span><span>Entrenos</span></div>
+    </div>
+    <p class="pie"><b>2. Marcador:</b> nosotros arriba a la izquierda y el rival abajo a la derecha, cada uno con su botón azul o rojo.</p>
+  </div>
+
+  <!-- 2b. MARCADOR: elegir quién anotó -->
+  <div>
+    <div class="tel">
+      <div class="top">Set 2 · Sets 1 – 0</div>
+      <div class="cuerpo" style="position:relative">
+        <div class="marcador" style="opacity:.35">
+          <div class="eq" style="left:8px;top:12px"><div class="nom">Halcones FIME</div><div class="pts" style="color:#2563eb">15</div></div>
+          <div class="eq" style="right:8px;bottom:12px"><div class="nom">Tigres</div><div class="pts" style="color:#dc2626">11</div></div>
+        </div>
+        <div class="hoja">
+          <div class="etq">¿Quién hizo el punto?</div>
+          <div class="jug"><div class="av">7</div>Ana López</div>
+          <div class="jug"><div class="av">10</div>Sofía Ruiz</div>
+          <div class="jug"><div class="av">4</div>Mariana Cantú</div>
+          <div class="jug"><div class="av">12</div>Paola Garza</div>
+          <div class="jug" style="border:none;color:#889">Sin asignar</div>
+        </div>
+      </div>
+      <div class="tabs"><span>Inicio</span><b>Marcador</b><span>Estadísticas</span><span>Entrenos</span></div>
+    </div>
+    <p class="pie"><b>2b.</b> Después de tocar el botón azul aparece el roster; tocas a la jugadora y el punto queda en sus estadísticas.</p>
+  </div>
+
+  <!-- 3. ESTADÍSTICAS -->
+  <div>
+    <div class="tel">
+      <div class="top">Estadísticas</div>
+      <div class="cuerpo">
+        <div class="seg"><span class="on">Temporada 2026</span><span>2025</span></div>
+        <div class="tarjeta">
+          <div class="etq">vs Tigres · 18 oct · Ganado 3-1</div>
+          <div class="partido"><span>Set 1</span><span>25 – 21</span></div>
+          <div class="partido"><span>Set 2</span><span>23 – 25</span></div>
+          <div class="partido"><span>Set 3</span><span>25 – 19</span></div>
+          <div class="partido" style="border:none"><span>Set 4</span><span>25 – 22</span></div>
+        </div>
+        <div class="tarjeta">
+          <div class="etq">Quién anotó</div>
+          <div class="partido"><span>#7 Ana López</span><b>21</b></div>
+          <div class="partido"><span>#10 Sofía Ruiz</span><b>17</b></div>
+          <div class="partido"><span>#4 Mariana Cantú</span><b>12</b></div>
+          <div class="partido" style="border:none"><span>Errores del rival</span><b>23</b></div>
+        </div>
+      </div>
+      <div class="tabs"><span>Inicio</span><span>Marcador</span><b>Estadísticas</b><span>Entrenos</span></div>
+    </div>
+    <p class="pie"><b>3. Estadísticas:</b> eliges la temporada, entras a un partido y ves los puntos de cada set y quién los hizo.</p>
+  </div>
+
+  <!-- 4. ENTRENAMIENTOS -->
+  <div>
+    <div class="tel">
+      <div class="top">Entrenamientos</div>
+      <div class="cuerpo">
+        <div class="seg"><span class="on">Planear</span><span>Historial</span></div>
+        <div class="tarjeta">
+          <div class="etq">Jueves 23 oct · 18:00</div>
+          <b>Recepción y saque</b>
+          <div style="font-size:11px;color:#555;margin-top:4px">Calentamiento 15' · Saque a zonas 20' · Recepción en tríos 25' · Partido 4 vs 4 30'</div>
+        </div>
+        <div class="tarjeta" style="text-align:center;color:#2563eb;font-weight:700">+ Nuevo entrenamiento</div>
+        <div class="etq" style="margin-top:6px">Historial (ejemplo)</div>
+        <div class="tarjeta">
+          <div class="partido"><span>Mar 21 oct · Ataque</span><span>11/12 ✓</span></div>
+          <div style="font-size:11px;color:#555">"Buena intensidad, faltó bloqueo"</div>
+        </div>
+      </div>
+      <div class="tabs"><span>Inicio</span><span>Marcador</span><span>Estadísticas</span><b>Entrenos</b></div>
+    </div>
+    <p class="pie"><b>4. Entrenamientos:</b> una pestaña para dar de alta entrenamientos y otra con el historial de cómo le fue al equipo.</p>
+  </div>
+
+</div>

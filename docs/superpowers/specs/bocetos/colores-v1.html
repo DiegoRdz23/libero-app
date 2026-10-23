@@ -1,0 +1,124 @@
+<style>
+  .paletas { display:flex; flex-direction:column; gap:22px; margin-top:16px; }
+  .paleta { border:2px solid transparent; border-radius:16px; padding:14px; cursor:pointer; background:rgba(127,127,127,.06); }
+  .paleta.selected { border-color:#7a8; }
+  .paleta h3 { margin:0 0 4px; }
+  .paleta .desc { font-size:13px; opacity:.75; margin-bottom:12px; }
+  .muestras { display:flex; gap:6px; margin-bottom:12px; }
+  .muestras span { width:30px; height:30px; border-radius:8px; border:1px solid rgba(0,0,0,.15); }
+  .par { display:flex; gap:22px; flex-wrap:wrap; }
+  .tel { width:220px; height:440px; border:9px solid #1e1e24; border-radius:28px; overflow:hidden; display:flex; flex-direction:column;
+         background:var(--fondo); color:var(--texto); font:12px/1.35 system-ui, sans-serif; }
+  .tel .top { padding:12px 12px 6px; font-weight:700; font-size:14px; }
+  .tel .cuerpo { flex:1; padding:0 10px; position:relative; }
+  .tel .tabs { display:flex; justify-content:space-around; border-top:1px solid var(--borde); background:var(--tarjeta); padding:7px 0; font-size:9px; color:var(--suave); }
+  .tel .tabs b { color:var(--acento); }
+  .tj { background:var(--tarjeta); border-radius:12px; padding:9px; margin-bottom:8px; border:1px solid var(--borde); }
+  .etq { font-size:9px; text-transform:uppercase; letter-spacing:.05em; color:var(--suave); margin-bottom:3px; }
+  .ln { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid var(--borde); }
+  .ln:last-child { border:none; }
+  .g { color:var(--gana); font-weight:700; } .p { color:var(--pierde); font-weight:700; }
+  .avs { display:flex; gap:5px; flex-wrap:wrap; }
+  .av { width:28px; height:28px; border-radius:50%; background:var(--avatar); color:var(--texto); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; }
+  .mc { position:relative; height:290px; background:var(--tarjeta); border:1px solid var(--borde); border-radius:12px; }
+  .eq { position:absolute; width:104px; text-align:center; }
+  .eq .pts { font-size:46px; font-weight:800; line-height:1; margin:3px 0 7px; }
+  .bt { border:none; border-radius:10px; color:#fff; font-weight:700; padding:8px; width:100%; font-size:11px; }
+</style>
+
+<h2>¿Cuál paleta te late más?</h2>
+<p class="subtitle">Son 3 direcciones con grises y cremas. Toca la que te guste; también puedes decirme "la A pero con los botones de la B".</p>
+
+<div class="paletas" data-multiselect>
+
+  <!-- A: Crema cálido -->
+  <div class="paleta option" data-choice="a" onclick="toggleSelect(this)"
+       style="--fondo:#f3ede3;--tarjeta:#fffaf2;--texto:#3b342b;--suave:#8b8174;--borde:#e6dccd;--acento:#4d6480;--azulb:#4d6480;--rojob:#b5543d;--gana:#4f7a4a;--pierde:#b5543d;--avatar:#e9dfcf;">
+    <h3>A · Crema cálido</h3>
+    <div class="desc">Fondo color papel, letras café oscuro. Azul pizarra y rojo ladrillo, más suaves que el azul y rojo puros.</div>
+    <div class="muestras"><span style="background:#f3ede3"></span><span style="background:#fffaf2"></span><span style="background:#3b342b"></span><span style="background:#4d6480"></span><span style="background:#b5543d"></span></div>
+    <div class="par">
+      <div class="tel">
+        <div class="top">Halcones FIME</div>
+        <div class="cuerpo">
+          <div class="tj" style="background:var(--acento);color:#fffaf2;border:none"><div class="etq" style="color:#d9e1ea">Próximo · Hoy 18:00</div><b>Recepción y saque</b></div>
+          <div class="tj"><div class="etq">Últimos 5 partidos</div>
+            <div class="ln"><span>vs Tigres</span><span class="g">G 3-1</span></div>
+            <div class="ln"><span>vs Lobos</span><span class="p">P 1-3</span></div>
+            <div class="ln"><span>vs Águilas</span><span class="g">G 3-0</span></div></div>
+          <div class="tj"><div class="etq">Roster</div><div class="avs"><div class="av">1</div><div class="av">4</div><div class="av">7</div><div class="av">9</div><div class="av">10</div></div></div>
+        </div>
+        <div class="tabs"><b>Inicio</b><span>Marcador</span><span>Estadísticas</span><span>Entrenos</span></div>
+      </div>
+      <div class="tel">
+        <div class="top">Set 2 · Sets 1 – 0</div>
+        <div class="cuerpo"><div class="mc">
+          <div class="eq" style="left:6px;top:10px"><div>Halcones</div><div class="pts" style="color:var(--azulb)">14</div><button class="bt" style="background:var(--azulb)">+ Punto nuestro</button></div>
+          <div class="eq" style="right:6px;bottom:10px"><div>Tigres</div><div class="pts" style="color:var(--rojob)">11</div><button class="bt" style="background:var(--rojob)">+ Punto rival</button></div>
+        </div></div>
+        <div class="tabs"><span>Inicio</span><b>Marcador</b><span>Estadísticas</span><span>Entrenos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Gris piedra -->
+  <div class="paleta option" data-choice="b" onclick="toggleSelect(this)"
+       style="--fondo:#e9e8e5;--tarjeta:#f7f6f3;--texto:#2a2a2a;--suave:#7c7b77;--borde:#d9d7d2;--acento:#3f4a55;--azulb:#4f6a85;--rojob:#a64b3c;--gana:#557a55;--pierde:#a64b3c;--avatar:#dcdad5;">
+    <h3>B · Gris piedra</h3>
+    <div class="desc">Grises cálidos con detalles en carbón. Más sobria y "profesional"; los botones son azul acero y rojo óxido.</div>
+    <div class="muestras"><span style="background:#e9e8e5"></span><span style="background:#f7f6f3"></span><span style="background:#2a2a2a"></span><span style="background:#4f6a85"></span><span style="background:#a64b3c"></span></div>
+    <div class="par">
+      <div class="tel">
+        <div class="top">Halcones FIME</div>
+        <div class="cuerpo">
+          <div class="tj" style="background:var(--acento);color:#f7f6f3;border:none"><div class="etq" style="color:#c9cdd2">Próximo · Hoy 18:00</div><b>Recepción y saque</b></div>
+          <div class="tj"><div class="etq">Últimos 5 partidos</div>
+            <div class="ln"><span>vs Tigres</span><span class="g">G 3-1</span></div>
+            <div class="ln"><span>vs Lobos</span><span class="p">P 1-3</span></div>
+            <div class="ln"><span>vs Águilas</span><span class="g">G 3-0</span></div></div>
+          <div class="tj"><div class="etq">Roster</div><div class="avs"><div class="av">1</div><div class="av">4</div><div class="av">7</div><div class="av">9</div><div class="av">10</div></div></div>
+        </div>
+        <div class="tabs"><b>Inicio</b><span>Marcador</span><span>Estadísticas</span><span>Entrenos</span></div>
+      </div>
+      <div class="tel">
+        <div class="top">Set 2 · Sets 1 – 0</div>
+        <div class="cuerpo"><div class="mc">
+          <div class="eq" style="left:6px;top:10px"><div>Halcones</div><div class="pts" style="color:var(--azulb)">14</div><button class="bt" style="background:var(--azulb)">+ Punto nuestro</button></div>
+          <div class="eq" style="right:6px;bottom:10px"><div>Tigres</div><div class="pts" style="color:var(--rojob)">11</div><button class="bt" style="background:var(--rojob)">+ Punto rival</button></div>
+        </div></div>
+        <div class="tabs"><span>Inicio</span><b>Marcador</b><span>Estadísticas</span><span>Entrenos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: Carbón y crema (oscuro) -->
+  <div class="paleta option" data-choice="c" onclick="toggleSelect(this)"
+       style="--fondo:#22211f;--tarjeta:#2e2c29;--texto:#efe6d6;--suave:#a39a8b;--borde:#3d3a36;--acento:#d9c7a3;--azulb:#6d8fb5;--rojob:#c8694f;--gana:#8fb381;--pierde:#d07a62;--avatar:#3d3a36;">
+    <h3>C · Carbón y crema (modo oscuro)</h3>
+    <div class="desc">Fondo casi negro con letras crema. Se lee bien en un gimnasio con mucha luz y gasta menos batería.</div>
+    <div class="muestras"><span style="background:#22211f"></span><span style="background:#2e2c29"></span><span style="background:#efe6d6"></span><span style="background:#6d8fb5"></span><span style="background:#c8694f"></span></div>
+    <div class="par">
+      <div class="tel">
+        <div class="top">Halcones FIME</div>
+        <div class="cuerpo">
+          <div class="tj" style="background:var(--acento);color:#22211f;border:none"><div class="etq" style="color:#5b5143">Próximo · Hoy 18:00</div><b>Recepción y saque</b></div>
+          <div class="tj"><div class="etq">Últimos 5 partidos</div>
+            <div class="ln"><span>vs Tigres</span><span class="g">G 3-1</span></div>
+            <div class="ln"><span>vs Lobos</span><span class="p">P 1-3</span></div>
+            <div class="ln"><span>vs Águilas</span><span class="g">G 3-0</span></div></div>
+          <div class="tj"><div class="etq">Roster</div><div class="avs"><div class="av">1</div><div class="av">4</div><div class="av">7</div><div class="av">9</div><div class="av">10</div></div></div>
+        </div>
+        <div class="tabs"><b>Inicio</b><span>Marcador</span><span>Estadísticas</span><span>Entrenos</span></div>
+      </div>
+      <div class="tel">
+        <div class="top">Set 2 · Sets 1 – 0</div>
+        <div class="cuerpo"><div class="mc">
+          <div class="eq" style="left:6px;top:10px"><div>Halcones</div><div class="pts" style="color:var(--azulb)">14</div><button class="bt" style="background:var(--azulb)">+ Punto nuestro</button></div>
+          <div class="eq" style="right:6px;bottom:10px"><div>Tigres</div><div class="pts" style="color:var(--rojob)">11</div><button class="bt" style="background:var(--rojob)">+ Punto rival</button></div>
+        </div></div>
+        <div class="tabs"><span>Inicio</span><b>Marcador</b><span>Estadísticas</span><span>Entrenos</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
