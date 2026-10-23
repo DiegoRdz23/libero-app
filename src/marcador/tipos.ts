@@ -64,6 +64,14 @@ export interface EstadoPartido {
   avisos: Aviso[]; // solo los que produjo el último evento
 }
 
+// Resultado de un partido terminado, que se guarda junto a él para listarlo rápido
+export interface ResumenPartido {
+  setsNuestro: number;
+  setsRival: number;
+  marcadores: { nuestro: number; rival: number }[];
+  ganado: boolean;
+}
+
 export interface Partido {
   id: string;
   rival: string;

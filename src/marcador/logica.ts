@@ -1,7 +1,7 @@
 // Lógica del marcador. Un partido es una lista de eventos y todo su estado (puntos, sets, saque,
 // rotación y líbero) se calcula recorriéndolos en orden. Así, "deshacer" es quitar el último evento.
 // Son funciones puras: no dependen de React ni de Firebase, y se prueban en logica.test.ts.
-import type { Alineacion, EstadoPartido, Evento, Lado, ReglasPartido } from "./tipos";
+import type { Alineacion, EstadoPartido, Evento, Lado, Partido, ReglasPartido, ResumenPartido } from "./tipos";
 
 type Resultado = { ok: true } | { ok: false; motivo: string };
 
@@ -229,6 +229,17 @@ export function saqueInicialSugerido(reglas: ReglasPartido, estado: EstadoPartid
   if (estado.numeroSet === 0 || !estado.saqueInicialSet) return null;
   if (esSetDecisivo(reglas, estado.numeroSet + 1)) return null;
   return contrario(estado.saqueInicialSet);
+}
+
+// Resultado del partido: sets de cada equipo, marcador de cada set y si se ganó
+export function resumirPartido(partido: Partido): ResumenPartido {
+  const estado = calcularEstado(partido.reglas, partido.eventos);
+  return {
+    setsNuestro: estado.setsGanados.nuestro,
+    setsRival: estado.setsGanados.rival,
+    marcadores: estado.marcadoresSets.map((m) => ({ nuestro: m.nuestro, rival: m.rival })),
+    ganado: estado.ganador === "nuestro",
+  };
 }
 
 // Id de la jugadora propia que está sacando, o null si saca el rival

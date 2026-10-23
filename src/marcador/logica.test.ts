@@ -8,11 +8,12 @@ import {
   esSetDecisivo,
   jugadoraAlSaque,
   puedeAgregar,
+  resumirPartido,
   rotar,
   saqueInicialSugerido,
 } from "./logica.ts";
 import { PRESETS } from "./presets.ts";
-import type { Alineacion, Evento, Lado } from "./tipos.ts";
+import type { Alineacion, Evento, Lado, Partido } from "./tipos.ts";
 
 const A: Alineacion = ["a", "b", "c", "d", "e", "f"];
 const oficial = PRESETS.oficial.reglas;
@@ -209,4 +210,35 @@ test("la líbero sale sola antes de pasar adelante", () => {
 
   const deshecho = calcularEstado(oficial, eventos.slice(0, -1));
   assert.equal(deshecho.rotacion?.[4], "L");
+});
+
+test("resume sets y marcadores", () => {
+  // Un set con el marcador exacto: primero el perdedor llega a su total, luego el ganador
+  const set = (nuestro: number, rival: number): Evento[] =>
+    nuestro > rival
+      ? [inicio(), ...puntos("rival", rival), ...puntos("nuestro", nuestro)]
+      : [inicio(), ...puntos("nuestro", nuestro), ...puntos("rival", rival)];
+
+  const partido: Partido = {
+    id: "p1",
+    rival: "Tigres",
+    numerosRival: [],
+    modo: "escuela",
+    reglas: oficial,
+    fecha: "2026-10-22T18:00:00.000Z",
+    temporadaId: "t2026",
+    eventos: [...set(25, 20), ...set(22, 25), ...set(25, 18), ...set(25, 23)],
+  };
+
+  assert.deepEqual(resumirPartido(partido), {
+    setsNuestro: 3,
+    setsRival: 1,
+    marcadores: [
+      { nuestro: 25, rival: 20 },
+      { nuestro: 22, rival: 25 },
+      { nuestro: 25, rival: 18 },
+      { nuestro: 25, rival: 23 },
+    ],
+    ganado: true,
+  });
 });
