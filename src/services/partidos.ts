@@ -2,7 +2,7 @@
 import { db } from "@/config/firebase";
 import { resumirPartido } from "@/marcador/logica";
 import { Partido, ResumenPartido } from "@/marcador/tipos";
-import { almacenPartido } from "@/services/almacenLocal";
+import { almacenDe } from "@/services/almacenLocal";
 import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc } from "firebase/firestore";
 
 export type PartidoGuardado = Partido & { resumen: ResumenPartido };
@@ -42,6 +42,7 @@ export function escucharUltimosPartidos(
 // Sube los partidos que quedaron pendientes (por ejemplo, por falta de señal).
 // Cada uno se quita de la lista solo cuando Firestore confirma que lo guardó.
 export async function sincronizarPendientes(uid: string): Promise<void> {
+  const almacenPartido = almacenDe(uid);
   const pendientes = await almacenPartido.listarPendientes();
   await Promise.all(
     pendientes.map(async (partido) => {

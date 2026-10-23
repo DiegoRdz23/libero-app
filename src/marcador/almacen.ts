@@ -1,5 +1,7 @@
 // Guarda en el teléfono el partido en curso y los partidos terminados que faltan por subir a Firebase.
 // Recibe el almacén (AsyncStorage en la app, un Map en las pruebas) para no depender de React Native.
+// Las claves llevan el uid del entrenador: si otro entrenador inicia sesión en el mismo teléfono,
+// no ve ni sube los partidos del anterior.
 import type { Partido } from "./tipos";
 
 export interface AlmacenClaveValor {
@@ -7,9 +9,6 @@ export interface AlmacenClaveValor {
   setItem(k: string, v: string): Promise<void>;
   removeItem(k: string): Promise<void>;
 }
-
-const CLAVE_EN_CURSO = "voleibol:partidoEnCurso";
-const CLAVE_PENDIENTES = "voleibol:partidosPendientes";
 
 // Lee y convierte un JSON; si falta o está dañado regresa null en lugar de lanzar error
 async function leerJson<T>(almacen: AlmacenClaveValor, clave: string): Promise<T | null> {
@@ -22,7 +21,10 @@ async function leerJson<T>(almacen: AlmacenClaveValor, clave: string): Promise<T
   }
 }
 
-export function crearAlmacenPartido(almacen: AlmacenClaveValor) {
+export function crearAlmacenPartido(almacen: AlmacenClaveValor, uid: string) {
+  const CLAVE_EN_CURSO = `voleibol:${uid}:partidoEnCurso`;
+  const CLAVE_PENDIENTES = `voleibol:${uid}:partidosPendientes`;
+
   async function listarPendientes(): Promise<Partido[]> {
     const pendientes = await leerJson<Partido[]>(almacen, CLAVE_PENDIENTES);
     return Array.isArray(pendientes) ? pendientes : [];

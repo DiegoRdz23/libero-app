@@ -1,5 +1,7 @@
-// Instancia única del almacén de partidos, conectada a AsyncStorage del teléfono.
+// Almacén de partidos del entrenador indicado, conectado a AsyncStorage del teléfono.
 import { crearAlmacenPartido } from "@/marcador/almacen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export const almacenPartido = crearAlmacenPartido(AsyncStorage);
+export function almacenDe(uid: string) {
+  return crearAlmacenPartido(AsyncStorage, uid);
+}

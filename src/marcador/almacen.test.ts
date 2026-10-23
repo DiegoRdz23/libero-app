@@ -42,7 +42,7 @@ function partido(id: string): Partido {
 }
 
 test("recupera el partido guardado tal cual", async () => {
-  const almacen = crearAlmacenPartido(almacenEnMemoria());
+  const almacen = crearAlmacenPartido(almacenEnMemoria(), "uid1");
   const p = partido("p1");
   assert.equal(p.eventos.length, 30);
 
@@ -55,15 +55,15 @@ test("recupera el partido guardado tal cual", async () => {
 
 test("regresa null si lo guardado está dañado", async () => {
   const memoria = almacenEnMemoria();
-  memoria.datos.set("voleibol:partidoEnCurso", "{no es json");
-  memoria.datos.set("voleibol:partidosPendientes", "{tampoco");
-  const almacen = crearAlmacenPartido(memoria);
+  memoria.datos.set("voleibol:uid1:partidoEnCurso", "{no es json");
+  memoria.datos.set("voleibol:uid1:partidosPendientes", "{tampoco");
+  const almacen = crearAlmacenPartido(memoria, "uid1");
   assert.equal(await almacen.cargarEnCurso(), null);
   assert.deepEqual(await almacen.listarPendientes(), []);
 });
 
 test("conserva los partidos pendientes hasta confirmarlos", async () => {
-  const almacen = crearAlmacenPartido(almacenEnMemoria());
+  const almacen = crearAlmacenPartido(almacenEnMemoria(), "uid1");
   const p1 = partido("p1");
   const p2 = partido("p2");
 
@@ -76,4 +76,17 @@ test("conserva los partidos pendientes hasta confirmarlos", async () => {
 
   await almacen.quitarPendiente("p1");
   assert.deepEqual((await almacen.listarPendientes()).map((p) => p.id), ["p2"]);
+});
+
+test("separa los datos de cada entrenador en el mismo teléfono", async () => {
+  const memoria = almacenEnMemoria();
+  const deAna = crearAlmacenPartido(memoria, "uidAna");
+  const deLuis = crearAlmacenPartido(memoria, "uidLuis");
+
+  await deAna.guardarEnCurso(partido("p1"));
+  await deAna.agregarPendiente(partido("p2"));
+
+  assert.equal(await deLuis.cargarEnCurso(), null);
+  assert.deepEqual(await deLuis.listarPendientes(), []);
+  assert.equal((await deAna.cargarEnCurso())?.id, "p1");
 });
