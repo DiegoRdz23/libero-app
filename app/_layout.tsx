@@ -1,5 +1,6 @@
 // Navegación raíz: muestra el login o la app según haya sesión iniciada.
 import { colores } from "@/constants/colores";
+import { PartidoProvider } from "@/context/PartidoContext";
 import { SesionProvider, useSesion } from "@/context/SesionContext";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -47,8 +48,10 @@ function NavegadorRaiz() {
 export default function RootLayout() {
   return (
     <SesionProvider>
-      <NavegadorRaiz />
-      <StatusBar style="dark" />
+      <PartidoProvider>
+        <NavegadorRaiz />
+        <StatusBar style="dark" />
+      </PartidoProvider>
     </SesionProvider>
   );
 }

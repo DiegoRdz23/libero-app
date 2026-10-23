@@ -2,10 +2,9 @@
 import { Tarjeta } from "@/components/Tarjeta";
 import { TarjetaPartido } from "@/components/TarjetaPartido";
 import { colores } from "@/constants/colores";
+import { usePartido } from "@/context/PartidoContext";
 import { useSesion } from "@/context/SesionContext";
 import { useJugadoras } from "@/hooks/useJugadoras";
-import { Partido } from "@/marcador/tipos";
-import { almacenPartido } from "@/services/almacenLocal";
 import { PartidoGuardado, escucharUltimosPartidos, sincronizarPendientes } from "@/services/partidos";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
@@ -16,8 +15,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function InicioScreen() {
   const { entrenador, cerrarSesion } = useSesion();
   const { jugadoras } = useJugadoras();
+  const { partido: enCurso } = usePartido();
   const [partidos, setPartidos] = useState<PartidoGuardado[]>([]);
-  const [enCurso, setEnCurso] = useState<Partido | null>(null);
   const uid = entrenador?.uid;
 
   useEffect(() => {
@@ -25,10 +24,9 @@ export default function InicioScreen() {
     return escucharUltimosPartidos(uid, 5, setPartidos);
   }, [uid]);
 
-  // Cada vez que se entra a Inicio: se revisa si hay partido en curso y se suben los pendientes
+  // Cada vez que se entra a Inicio se intentan subir los partidos pendientes
   useFocusEffect(
     useCallback(() => {
-      almacenPartido.cargarEnCurso().then(setEnCurso);
       if (uid) sincronizarPendientes(uid);
     }, [uid]),
   );

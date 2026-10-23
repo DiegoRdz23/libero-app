@@ -1,6 +1,181 @@
-import { Proximamente } from "@/components/Proximamente";
+// Pestaña Marcador: continuar el partido en curso o crear uno nuevo (rival, modo y reglas).
+import { Boton } from "@/components/Boton";
+import { Campo } from "@/components/Campo";
+import { Chips } from "@/components/Chips";
+import { Tarjeta } from "@/components/Tarjeta";
+import { colores } from "@/constants/colores";
+import { usePartido } from "@/context/PartidoContext";
+import { useSesion } from "@/context/SesionContext";
+import { IdPreset, PRESETS } from "@/marcador/presets";
+import { ModoCaptura, ReglasPartido } from "@/marcador/tipos";
+import { router } from "expo-router";
+import { useState } from "react";
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-// Se reemplaza por el formulario de nuevo partido en el Task 7
-export default function MarcadorScreen() {
-  return <Proximamente titulo="Marcador" icono="stopwatch-outline" />;
+type OpcionPreset = IdPreset | "personalizado";
+
+// Campos editables en el preset "Personalizado", con su etiqueta
+const CAMPOS_REGLAS: { clave: keyof ReglasPartido; etiqueta: string }[] = [
+  { clave: "setsParaGanar", etiqueta: "Sets para ganar" },
+  { clave: "puntosPorSet", etiqueta: "Puntos por set" },
+  { clave: "puntosSetDecisivo", etiqueta: "Puntos del set decisivo" },
+  { clave: "diferenciaMinima", etiqueta: "Diferencia mínima" },
+  { clave: "cambioLadoDecisivo", etiqueta: "Cambio de lado en el decisivo (puntos)" },
+  { clave: "tiemposPorSet", etiqueta: "Tiempos por set" },
+  { clave: "sustitucionesPorSet", etiqueta: "Sustituciones por set" },
+];
+
+// Convierte "7, 10 12" en [7, 10, 12]. Regresa null si algo no es un número del 1 al 99 o se repite.
+function leerNumerosRival(texto: string): number[] | null {
+  const partes = texto.split(/[\s,]+/).filter(Boolean);
+  const numeros = partes.map(Number);
+  const validos = numeros.every((n) => Number.isInteger(n) && n >= 1 && n <= 99);
+  if (!validos || new Set(numeros).size !== numeros.length) return null;
+  return numeros;
 }
+
+export default function MarcadorScreen() {
+  const { entrenador } = useSesion();
+  const { partido, estado, iniciar } = usePartido();
+
+  const [rival, setRival] = useState("");
+  const [numerosTexto, setNumerosTexto] = useState("");
+  const [modo, setModo] = useState<ModoCaptura>("escuela");
+  const [preset, setPreset] = useState<OpcionPreset>("oficial");
+  const [personalizadas, setPersonalizadas] = useState<Record<keyof ReglasPartido, string>>(() => {
+    const base = PRESETS.oficial.reglas;
+    return Object.fromEntries(Object.entries(base).map(([k, v]) => [k, String(v)])) as Record<keyof ReglasPartido, string>;
+  });
+  const [error, setError] = useState<string | null>(null);
+
+  // Si hay un partido a medias, solo se ofrece continuarlo
+  if (partido && estado) {
+    const destino = estado.terminado ? "/partido/resumen" : estado.esperandoAlineacion ? "/partido/alineacion" : "/partido/en-juego";
+    return (
+      <SafeAreaView style={styles.pantalla} edges={["top"]}>
+        <ScrollView contentContainerStyle={styles.contenido}>
+          <Text style={styles.titulo}>Marcador</Text>
+          <Tarjeta etiqueta="Partido en curso">
+            <Text style={styles.enCurso}>
+              {entrenador?.nombreEquipo} vs {partido.rival}
+            </Text>
+            <Text style={styles.suave}>
+              Sets {estado.setsGanados.nuestro} – {estado.setsGanados.rival}
+            </Text>
+          </Tarjeta>
+          <Boton titulo="Continuar partido" onPress={() => router.push(destino)} />
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  async function empezar() {
+    setError(null);
+    if (!rival.trim()) {
+      setError("Escribe el nombre del rival.");
+      return;
+    }
+    const numerosRival = numerosTexto.trim() ? leerNumerosRival(numerosTexto) : [];
+    if (numerosRival === null) {
+      setError("Los números del rival deben ir del 1 al 99, separados por comas y sin repetir.");
+      return;
+    }
+
+    let reglas: ReglasPartido;
+    if (preset === "personalizado") {
+      const valores = { ...PRESETS.oficial.reglas };
+      for (const { clave } of CAMPOS_REGLAS) valores[clave] = Number(personalizadas[clave]);
+      const invalido = Object.values(valores).some((v) => !Number.isInteger(v) || v < 1);
+      if (invalido) {
+        setError("Todas las reglas deben ser números enteros mayores que 0.");
+        return;
+      }
+      reglas = valores;
+    } else {
+      reglas = PRESETS[preset].reglas;
+    }
+
+    await iniciar({ rival: rival.trim(), numerosRival, modo, reglas });
+    router.push("/partido/alineacion");
+  }
+
+  return (
+    <SafeAreaView style={styles.pantalla} edges={["top"]}>
+      <KeyboardAvoidingView style={styles.pantalla} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+          <Text style={styles.titulo}>Nuevo partido</Text>
+
+          <Tarjeta etiqueta="Nuestro equipo">
+            <Text style={styles.enCurso}>{entrenador?.nombreEquipo}</Text>
+          </Tarjeta>
+
+          <Campo etiqueta="Rival" value={rival} onChangeText={setRival} placeholder="Nombre del equipo rival" />
+          <Campo
+            etiqueta="Números del rival (opcional)"
+            value={numerosTexto}
+            onChangeText={setNumerosTexto}
+            placeholder="Ej. 3, 7, 10, 12"
+            keyboardType="numbers-and-punctuation"
+          />
+
+          <Text style={styles.etiqueta}>Modo de captura</Text>
+          <Chips<ModoCaptura>
+            opciones={[
+              { valor: "escuela", texto: "Escuela" },
+              { valor: "competencia", texto: "Competencia" },
+            ]}
+            seleccion={modo}
+            onCambiar={setModo}
+          />
+          <Text style={styles.ayuda}>
+            {modo === "escuela" ? "Registra quién hizo cada punto." : "Además registra si fue ataque, saque directo o bloqueo, y el tipo de error."}
+          </Text>
+
+          <Text style={styles.etiqueta}>Reglas</Text>
+          <Chips<OpcionPreset>
+            opciones={[
+              { valor: "oficial", texto: PRESETS.oficial.nombre },
+              { valor: "prueba2026", texto: PRESETS.prueba2026.nombre },
+              { valor: "escolar", texto: PRESETS.escolar.nombre },
+              { valor: "personalizado", texto: "Personalizado" },
+            ]}
+            seleccion={preset}
+            onCambiar={setPreset}
+          />
+
+          {preset === "personalizado" ? (
+            CAMPOS_REGLAS.map(({ clave, etiqueta }) => (
+              <Campo
+                key={clave}
+                etiqueta={etiqueta}
+                value={personalizadas[clave]}
+                onChangeText={(texto) => setPersonalizadas({ ...personalizadas, [clave]: texto })}
+                keyboardType="number-pad"
+              />
+            ))
+          ) : (
+            <Text style={styles.ayuda}>
+              Al mejor de {PRESETS[preset].reglas.setsParaGanar * 2 - 1} sets · {PRESETS[preset].reglas.puntosPorSet} puntos (decisivo a{" "}
+              {PRESETS[preset].reglas.puntosSetDecisivo}) · {PRESETS[preset].reglas.sustitucionesPorSet} sustituciones por set
+            </Text>
+          )}
+
+          {error && <Text style={styles.error}>{error}</Text>}
+          <Boton titulo="Empezar" onPress={empezar} />
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  pantalla: { flex: 1, backgroundColor: colores.fondo },
+  contenido: { padding: 16, gap: 14 },
+  titulo: { fontSize: 24, fontWeight: "800", color: colores.texto },
+  enCurso: { fontSize: 17, fontWeight: "700", color: colores.texto },
+  suave: { color: colores.textoSuave },
+  etiqueta: { fontSize: 13, fontWeight: "600", color: colores.textoSuave },
+  ayuda: { fontSize: 13, color: colores.textoSuave },
+  error: { color: colores.pierde },
+});
