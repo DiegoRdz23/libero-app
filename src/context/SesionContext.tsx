@@ -75,7 +75,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
         } else {
           await cerrarSesionServicio();
           setEntrenador(null);
-          setError("Tu cuenta no tiene un perfil de equipo. Crea una cuenta nueva.");
+          setError("Tu cuenta no tiene un perfil de equipo. Toca “Crea una” y usa el mismo correo y contraseña para completarlo.");
         }
       } catch {
         await cerrarSesionServicio();

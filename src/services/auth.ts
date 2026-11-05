@@ -3,6 +3,7 @@ import { auth, db } from "@/config/firebase";
 import { Entrenador } from "@/types/entrenador";
 import { FirebaseError } from "firebase/app";
 import {
+  User,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
@@ -20,9 +21,31 @@ export async function iniciarSesion(correo: string, contrasena: string): Promise
   await signInWithEmailAndPassword(auth, correo.trim(), contrasena);
 }
 
+// Crea el usuario o, si ya existe pero se quedó sin perfil, lo recupera con su contraseña.
+// Puede pasar si la primera vez se creó el usuario y falló la escritura del perfil (por ejemplo, se cortó la señal):
+// sin esto, el correo quedaría "en uso" y no se podría volver a registrar.
+async function obtenerUsuarioParaRegistro(correo: string, contrasena: string): Promise<User> {
+  try {
+    const { user } = await createUserWithEmailAndPassword(auth, correo, contrasena);
+    return user;
+  } catch (error) {
+    if (!(error instanceof FirebaseError) || error.code !== "auth/email-already-in-use") throw error;
+    // Si la contraseña no coincide, se informa el error original ("Ya existe una cuenta con ese correo")
+    const { user } = await signInWithEmailAndPassword(auth, correo, contrasena).catch(() => {
+      throw error;
+    });
+    // Si ya tiene perfil, en realidad es una cuenta completa: se cierra sesión y se informa que ya existe
+    if (await obtenerPerfil(user.uid)) {
+      await signOut(auth);
+      throw error;
+    }
+    return user;
+  }
+}
+
 // Crea el usuario y, en una sola escritura, su perfil y su primera temporada
 export async function crearCuenta(datos: DatosCuenta): Promise<void> {
-  const { user } = await createUserWithEmailAndPassword(auth, datos.correo.trim(), datos.contrasena);
+  const user = await obtenerUsuarioParaRegistro(datos.correo.trim(), datos.contrasena);
 
   const perfilRef = doc(db, "entrenadores", user.uid);
   const temporadaRef = doc(collection(perfilRef, "temporadas"));

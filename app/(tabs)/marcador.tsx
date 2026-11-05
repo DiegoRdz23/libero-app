@@ -6,11 +6,14 @@ import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
 import { usePartido } from "@/context/PartidoContext";
 import { useSesion } from "@/context/SesionContext";
+import { resumirRivales } from "@/estadisticas/calculos";
+import { usePartidos } from "@/hooks/usePartidos";
+import { leerNumerosRival, sugerirRivales } from "@/marcador/formulario";
 import { IdPreset, PRESETS } from "@/marcador/presets";
 import { ModoCaptura, ReglasPartido } from "@/marcador/tipos";
 import { router } from "expo-router";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 type OpcionPreset = IdPreset | "personalizado";
@@ -26,18 +29,10 @@ const CAMPOS_REGLAS: { clave: keyof ReglasPartido; etiqueta: string }[] = [
   { clave: "sustitucionesPorSet", etiqueta: "Sustituciones por set" },
 ];
 
-// Convierte "7, 10 12" en [7, 10, 12]. Regresa null si algo no es un número del 1 al 99 o se repite.
-function leerNumerosRival(texto: string): number[] | null {
-  const partes = texto.split(/[\s,]+/).filter(Boolean);
-  const numeros = partes.map(Number);
-  const validos = numeros.every((n) => Number.isInteger(n) && n >= 1 && n <= 99);
-  if (!validos || new Set(numeros).size !== numeros.length) return null;
-  return numeros;
-}
-
 export default function MarcadorScreen() {
   const { entrenador } = useSesion();
   const { partido, estado, iniciar } = usePartido();
+  const { partidos } = usePartidos();
 
   const [rival, setRival] = useState("");
   const [numerosTexto, setNumerosTexto] = useState("");
@@ -69,6 +64,12 @@ export default function MarcadorScreen() {
       </SafeAreaView>
     );
   }
+
+  // Nombres de rivales anteriores (del más reciente al más viejo) que coinciden con lo escrito
+  const sugerencias = sugerirRivales(
+    resumirRivales(partidos).map((r) => r.rival),
+    rival,
+  );
 
   async function empezar() {
     setError(null);
@@ -111,6 +112,16 @@ export default function MarcadorScreen() {
           </Tarjeta>
 
           <Campo etiqueta="Rival" value={rival} onChangeText={setRival} placeholder="Nombre del equipo rival" />
+          {/* Rivales anteriores, para no escribirlos dos veces */}
+          {sugerencias.length > 0 && (
+            <View style={styles.sugerencias}>
+              {sugerencias.map((nombre) => (
+                <Pressable key={nombre} style={styles.sugerencia} onPress={() => setRival(nombre)}>
+                  <Text style={styles.textoSugerencia}>{nombre}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
           <Campo
             etiqueta="Números del rival (opcional)"
             value={numerosTexto}
@@ -178,4 +189,7 @@ const styles = StyleSheet.create({
   etiqueta: { fontSize: 13, fontWeight: "600", color: colores.textoSuave },
   ayuda: { fontSize: 13, color: colores.textoSuave },
   error: { color: colores.pierde },
+  sugerencias: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: -6 },
+  sugerencia: { borderRadius: 14, backgroundColor: colores.borde, paddingHorizontal: 10, paddingVertical: 5 },
+  textoSugerencia: { fontSize: 13, color: colores.texto },
 });
