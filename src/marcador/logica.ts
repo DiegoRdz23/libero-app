@@ -206,16 +206,28 @@ function aplicar(reglas: ReglasPartido, anterior: EstadoPartido, evento: Evento)
   return estado;
 }
 
-// Calcula el estado del partido recorriendo los eventos en orden.
+// Recorre los eventos en orden y regresa el estado final junto con los eventos que sí se aplicaron.
 // Los eventos que no se pueden aplicar en su momento (por ejemplo, un punto con el set cerrado) se ignoran.
-export function calcularEstado(reglas: ReglasPartido, eventos: Evento[]): EstadoPartido {
+function recorrer(reglas: ReglasPartido, eventos: Evento[]): { estado: EstadoPartido; aplicados: Evento[] } {
   let estado = estadoInicial();
+  const aplicados: Evento[] = [];
   for (const evento of eventos) {
     if (validar(reglas, estado, evento).ok) {
       estado = aplicar(reglas, estado, evento);
+      aplicados.push(evento);
     }
   }
-  return estado;
+  return { estado, aplicados };
+}
+
+// Calcula el estado del partido a partir de sus eventos
+export function calcularEstado(reglas: ReglasPartido, eventos: Evento[]): EstadoPartido {
+  return recorrer(reglas, eventos).estado;
+}
+
+// Eventos que sí cuentan para el partido; las estadísticas se calculan solo con estos
+export function eventosAplicados(reglas: ReglasPartido, eventos: Evento[]): Evento[] {
+  return recorrer(reglas, eventos).aplicados;
 }
 
 // Indica si un evento nuevo se puede agregar al final del partido, y si no, por qué
