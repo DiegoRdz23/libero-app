@@ -113,3 +113,31 @@ Cada bloque termina con `npm test`, `npx tsc --noEmit`, `npx expo lint` y un com
 1. **Remoto de GitHub:** ¿repositorio privado o público, y con qué nombre?
 2. **Biblioteca de ejercicios (P5):** el spec pide que Diego revise los textos de los 16 ejercicios antes de la entrega. Conviene reservar 30 minutos el 7 u 8 de noviembre.
 3. **Alcance de Rivales (R2):** confirmar si se puede dejar como trabajo futuro.
+
+---
+
+## 6. Avance registrado
+
+### 5 de noviembre de 2026 (rama `feat/offline-y-estadisticas`)
+
+| Elemento | Estado | Commit |
+|---|---|---|
+| E1–E4 (entorno, remoto, rama) | Resuelto | — |
+| Nombre de la app: Líbero (`com.diegordz.libero`) | Hecho | `5a1c788` |
+| Expo SDK 58 / React Native 0.88 | Hecho | `1b6c0e9` |
+| H1 Roster sin conexión (copia local genérica `useColeccionLocal`) | Hecho | `63bc69f`, `2c8e5d9` |
+| H2 Plantilla de jugadoras en cada partido | Hecho | `e95c38c` |
+| H3 Pantalla encendida · H5 Aviso al deshacer | Hecho | `91efe35` |
+| H4 Sincronización en secuencia | Hecho | `0aba7f8` |
+| H6 Partidos pendientes visibles · H7 Confirmar cierre de sesión | Hecho | `2c8e5d9` |
+| H8 Recuperar cuenta sin perfil | Hecho | `de2130d` |
+| H9 Lógica pura del formulario con pruebas | Hecho | `de2130d` |
+| P1–P3 Estadísticas: temporada, detalle de partido, acceso desde Inicio | Hecho | `2c8e5d9` |
+| R1 Resumen de temporada · R2 Rivales | Hecho | `2c8e5d9` |
+| R4 Sugerir rivales anteriores | Hecho | `de2130d` |
+| P4–P7 Entrenamientos: Planear, biblioteca (16 + 2), Historial, tarjeta de Inicio | Hecho | `53ed766` |
+| R5 Duplicar entrenamiento | Hecho (sin ejercicios propios) | `53ed766` |
+| R3 Crear temporadas y cambiar la activa | Pendiente | — |
+| P8 APK con EAS Build | Pendiente (requiere la cuenta de Expo de Diego) | — |
+| Revisión de los textos de la biblioteca por Diego | Pendiente | — |
+| Prueba en teléfono de todos los flujos | Pendiente (Diego) | — |
