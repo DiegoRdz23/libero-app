@@ -39,19 +39,46 @@ export function escucharUltimosPartidos(
   );
 }
 
-// Sube los partidos que quedaron pendientes (por ejemplo, por falta de señal).
-// Cada uno se quita de la lista solo cuando Firestore confirma que lo guardó.
-export async function sincronizarPendientes(uid: string): Promise<void> {
+// Sube uno por uno los partidos pendientes. Cada uno se quita de la lista solo cuando Firestore
+// confirma que lo guardó. Se hace en secuencia porque "quitarPendiente" lee y reescribe la lista:
+// si dos lo hicieran al mismo tiempo, uno podría deshacer el cambio del otro.
+async function subirPendientes(uid: string): Promise<void> {
   const almacenPartido = almacenDe(uid);
   const pendientes = await almacenPartido.listarPendientes();
-  await Promise.all(
-    pendientes.map(async (partido) => {
-      try {
-        await subirPartido(uid, partido);
-        await almacenPartido.quitarPendiente(partido.id);
-      } catch {
-        // Se queda pendiente y se reintenta la próxima vez
-      }
-    }),
-  );
+  for (const partido of pendientes) {
+    try {
+      await subirPartido(uid, partido);
+      await almacenPartido.quitarPendiente(partido.id);
+    } catch {
+      // Se queda pendiente y se reintenta la próxima vez
+    }
+  }
+}
+
+// Sincronizaciones en curso por entrenador, y entrenadores que pidieron otra mientras tanto
+const sincronizando = new Map<string, Promise<void>>();
+const pedirOtraVez = new Set<string>();
+
+// Sube los partidos que quedaron pendientes (por ejemplo, por falta de señal).
+// Si ya hay una sincronización en curso no se arranca otra en paralelo: se anota que hay que
+// repetir al terminar, para recoger los partidos que se guardaron mientras tanto.
+export function sincronizarPendientes(uid: string): Promise<void> {
+  const enCurso = sincronizando.get(uid);
+  if (enCurso) {
+    pedirOtraVez.add(uid);
+    return enCurso;
+  }
+
+  const promesa = (async () => {
+    try {
+      do {
+        pedirOtraVez.delete(uid);
+        await subirPendientes(uid);
+      } while (pedirOtraVez.has(uid));
+    } finally {
+      sincronizando.delete(uid);
+    }
+  })();
+  sincronizando.set(uid, promesa);
+  return promesa;
 }
