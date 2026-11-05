@@ -137,7 +137,7 @@ Cada bloque termina con `npm test`, `npx tsc --noEmit`, `npx expo lint` y un com
 | R4 Sugerir rivales anteriores | Hecho | `de2130d` |
 | P4–P7 Entrenamientos: Planear, biblioteca (16 + 2), Historial, tarjeta de Inicio | Hecho | `53ed766` |
 | R5 Duplicar entrenamiento | Hecho (sin ejercicios propios) | `53ed766` |
-| R3 Crear temporadas y cambiar la activa | Pendiente | — |
-| P8 APK con EAS Build | Pendiente (requiere la cuenta de Expo de Diego) | — |
+| R3 Crear temporadas y cambiar la activa | Hecho | `632b1af` |
+| P8 APK con EAS Build | `eas.json` y pasos en el README listos; falta compilar con la cuenta de Expo de Diego | — |
 | Revisión de los textos de la biblioteca por Diego | Pendiente | — |
 | Prueba en teléfono de todos los flujos | Pendiente (Diego) | — |
