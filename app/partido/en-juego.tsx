@@ -6,10 +6,12 @@ import { colores } from "@/constants/colores";
 import { usePartido } from "@/context/PartidoContext";
 import { useSesion } from "@/context/SesionContext";
 import { useJugadoras } from "@/hooks/useJugadoras";
+import { describirEvento } from "@/marcador/descripcion";
 import { esSetDecisivo, jugadoraAlSaque } from "@/marcador/logica";
 import { EstadoPartido, Evento, Lado } from "@/marcador/tipos";
 import { Ionicons } from "@expo/vector-icons";
 import { Redirect, Stack, router } from "expo-router";
+import { useKeepAwake } from "expo-keep-awake";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
@@ -38,6 +40,9 @@ function Juego() {
   const [aviso, setAviso] = useState<string | null>(null);
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Mientras se juega, la pantalla no se apaga aunque el anotador tarde en tocarla
+  useKeepAwake();
+
   useEffect(() => () => {
     if (temporizador.current) clearTimeout(temporizador.current);
   }, []);
@@ -46,7 +51,9 @@ function Juego() {
   const reglas = partido.reglas;
   const rotacion = estado.rotacion;
 
-  const porId = new Map(jugadoras.map((j) => [j.id, j]));
+  // Nombres: primero la plantilla guardada con el partido y encima el roster actual.
+  // Así siempre hay un nombre aunque el roster todavía no haya cargado.
+  const porId = new Map([...(partido.plantilla ?? []), ...jugadoras].map((j) => [j.id, j]));
   const etiqueta = (id: string) => {
     const j = porId.get(id);
     return j ? `#${j.numero} ${j.nombre}` : "Jugadora";
@@ -76,6 +83,12 @@ function Juego() {
       return;
     }
     atenderAvisos(resultado.estado, anterior);
+  }
+
+  // Deshace el último evento y avisa cuál fue, por si el toque fue accidental
+  async function deshacerUltimo() {
+    const quitado = await deshacer();
+    if (quitado && partido) mostrarAviso(`Se deshizo: ${describirEvento(quitado, etiqueta, partido.rival)}`);
   }
 
   function terminarSinGuardar() {
@@ -206,7 +219,7 @@ function Juego() {
           </View>
         </View>
 
-        <Pressable style={styles.deshacer} onPress={deshacer} disabled={partido.eventos.length === 0}>
+        <Pressable style={styles.deshacer} onPress={deshacerUltimo} disabled={partido.eventos.length === 0}>
           <Ionicons name="arrow-undo-outline" size={18} color={colores.acento} />
           <Text style={styles.deshacerTexto}>Deshacer</Text>
         </Pressable>
