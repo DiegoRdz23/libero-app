@@ -2,6 +2,18 @@
 import { colores } from "@/constants/colores";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import type { ColorValue } from "react-native";
+
+// Ícono de una pestaña. Con el API estricto de tipos de React Native 0.88 (Expo SDK 58),
+// la barra pasa el color como ColorValue, que también puede ser null o un número, e Ionicons solo
+// acepta texto o colores nativos. Nuestros colores siempre son texto ("#3f4a55"), así que los otros
+// casos se dejan sin color.
+function iconoPestana(nombre: keyof typeof Ionicons.glyphMap) {
+  return function Icono({ color, size }: { color: ColorValue; size: number }) {
+    const colorIcono = color === null || typeof color === "number" ? undefined : color;
+    return <Ionicons name={nombre} color={colorIcono} size={size} />;
+  };
+}
 
 export default function TabsLayout() {
   return (
@@ -18,28 +30,28 @@ export default function TabsLayout() {
         name="inicio"
         options={{
           title: "Inicio",
-          tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" color={color} size={size} />,
+          tabBarIcon: iconoPestana("home-outline"),
         }}
       />
       <Tabs.Screen
         name="marcador"
         options={{
           title: "Marcador",
-          tabBarIcon: ({ color, size }) => <Ionicons name="stopwatch-outline" color={color} size={size} />,
+          tabBarIcon: iconoPestana("stopwatch-outline"),
         }}
       />
       <Tabs.Screen
         name="estadisticas"
         options={{
           title: "Estadísticas",
-          tabBarIcon: ({ color, size }) => <Ionicons name="stats-chart-outline" color={color} size={size} />,
+          tabBarIcon: iconoPestana("stats-chart-outline"),
         }}
       />
       <Tabs.Screen
         name="entrenamientos"
         options={{
           title: "Entrenamientos",
-          tabBarIcon: ({ color, size }) => <Ionicons name="barbell-outline" color={color} size={size} />,
+          tabBarIcon: iconoPestana("barbell-outline"),
         }}
       />
     </Tabs>
