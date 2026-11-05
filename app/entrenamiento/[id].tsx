@@ -7,7 +7,13 @@ import { HojaOpciones } from "@/components/HojaOpciones";
 import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
 import { useSesion } from "@/context/SesionContext";
-import { BIBLIOTECA, ETIQUETAS_FUNDAMENTO } from "@/entrenamientos/biblioteca";
+import {
+  BIBLIOTECA,
+  COLORES_FUNDAMENTO,
+  ETIQUETAS_FUNDAMENTO,
+  buscarEjercicio,
+  ejerciciosPorFundamento,
+} from "@/entrenamientos/biblioteca";
 import {
   BLOQUES,
   cambiarDia,
@@ -36,6 +42,12 @@ const FUNDAMENTO_DEL_BLOQUE: Record<IdBloque, Fundamento | null> = {
   principal: null, // cualquier fundamento técnico o de juego
   vueltaCalma: "vueltaCalma",
 };
+
+// Color del fundamento de un ejercicio de la biblioteca (gris si ya no existe en ella)
+function colorDeEjercicio(ejercicioId: string): string {
+  const ejercicio = buscarEjercicio(ejercicioId);
+  return ejercicio ? COLORES_FUNDAMENTO[ejercicio.fundamento] : colores.textoSuave;
+}
 
 export default function EntrenamientoScreen() {
   const { id, duplicarDe } = useLocalSearchParams<{ id: string; duplicarDe?: string }>();
@@ -132,14 +144,19 @@ function Formulario({ inicial, esNuevo, uid }: { inicial: Entrenamiento; esNuevo
     ]);
   }
 
-  // Opciones de la biblioteca para el bloque elegido: primero las de su fundamento
+  // Opciones de la biblioteca agrupadas por fundamento (cada grupo con su color);
+  // el fundamento que corresponde al bloque elegido va primero
   const preferido = agregandoEn ? FUNDAMENTO_DEL_BLOQUE[agregandoEn] : null;
-  const opciones = [...BIBLIOTECA]
-    .sort((a, b) => Number(b.fundamento === preferido) - Number(a.fundamento === preferido))
-    .map((e) => ({ clave: e.id, texto: `${e.nombre} · ${ETIQUETAS_FUNDAMENTO[e.fundamento]} · ${e.minutosSugeridos} min` }));
+  const opciones = ejerciciosPorFundamento(preferido).map((e) => ({
+    clave: e.id,
+    texto: e.nombre,
+    detalle: `${e.minutosSugeridos} min`,
+    grupo: { titulo: ETIQUETAS_FUNDAMENTO[e.fundamento], color: COLORES_FUNDAMENTO[e.fundamento] },
+  }));
 
   return (
-    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+    // automaticallyAdjustKeyboardInsets (iOS): deja espacio para el teclado y lleva la vista al campo que se edita
+    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <Stack.Screen options={{ title: esNuevo ? "Nuevo entrenamiento" : "Entrenamiento" }} />
 
       {/* Fecha y hora */}
@@ -181,6 +198,8 @@ function Formulario({ inicial, esNuevo, uid }: { inicial: Entrenamiento; esNuevo
             {lista.length === 0 && <Text style={styles.suave}>Sin ejercicios.</Text>}
             {lista.map((ejercicio, i) => (
               <View key={`${ejercicio.ejercicioId}-${i}`} style={styles.ejercicio}>
+                {/* Punto con el color del fundamento del ejercicio (ataque, defensa, etc.) */}
+                <View style={[styles.punto, { backgroundColor: colorDeEjercicio(ejercicio.ejercicioId) }]} />
                 <Pressable
                   style={styles.nombreEjercicio}
                   onPress={() => router.push({ pathname: "/entrenamiento/ejercicio/[id]", params: { id: ejercicio.ejercicioId } })}
@@ -257,6 +276,7 @@ const styles = StyleSheet.create({
   textoFecha: { fontSize: 15, color: colores.texto },
   suave: { color: colores.textoSuave },
   ejercicio: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 4 },
+  punto: { width: 10, height: 10, borderRadius: 5 },
   nombreEjercicio: { flex: 1 },
   textoEjercicio: { fontSize: 15, color: colores.texto, textDecorationLine: "underline" },
   minutos: {

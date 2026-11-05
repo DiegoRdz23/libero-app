@@ -45,7 +45,8 @@ export default function TemporadasScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+    // automaticallyAdjustKeyboardInsets (iOS): deja espacio para el teclado y lleva la vista al campo que se edita
+    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <Tarjeta etiqueta="Tus temporadas">
         {temporadas.map((t, i) => {
           const activa = t.id === activaId;

@@ -17,6 +17,24 @@ export const ETIQUETAS_FUNDAMENTO: Record<Fundamento, string> = {
   vueltaCalma: "Vuelta a la calma",
 };
 
+// Color del título de cada fundamento en la biblioteca y al agregar ejercicios.
+// Son tonos oscuros para que el texto se lea sobre el fondo de las tarjetas (#f7f6f3) con un
+// contraste de al menos 4.5:1, el mínimo de accesibilidad para texto normal.
+export const COLORES_FUNDAMENTO: Record<Fundamento, string> = {
+  calentamiento: "#946512", // ocre
+  saque: "#3c6590", // azul
+  recepcion: "#3d6b3d", // verde
+  colocacion: "#6b4c8c", // morado
+  ataque: "#a64b3c", // terracota
+  bloqueo: "#3f4a55", // carbón
+  defensa: "#2c6b6c", // verde azulado
+  juego: "#87531c", // café
+  vueltaCalma: "#625f59", // gris
+};
+
+// Orden de los fundamentos en las listas: el de una sesión (calentamiento, técnica, juego y vuelta a la calma)
+export const ORDEN_FUNDAMENTOS = Object.keys(ETIQUETAS_FUNDAMENTO) as Fundamento[];
+
 export const ETIQUETAS_NIVEL: Record<Nivel, string> = {
   todos: "Todos los niveles",
   principiante: "Principiante",
@@ -244,4 +262,11 @@ export const BIBLIOTECA: Ejercicio[] = [
 
 export function buscarEjercicio(id: string): Ejercicio | undefined {
   return BIBLIOTECA.find((e) => e.id === id);
+}
+
+// Ejercicios agrupados por fundamento en el orden de una sesión. Si se indica un fundamento
+// (por ejemplo, el que corresponde al bloque que se está armando), su grupo va primero.
+export function ejerciciosPorFundamento(primero: Fundamento | null): Ejercicio[] {
+  const orden = primero ? [primero, ...ORDEN_FUNDAMENTOS.filter((f) => f !== primero)] : ORDEN_FUNDAMENTOS;
+  return orden.flatMap((fundamento) => BIBLIOTECA.filter((e) => e.fundamento === fundamento));
 }

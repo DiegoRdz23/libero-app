@@ -78,7 +78,8 @@ function Formulario({ entrenamiento, jugadoras }: { entrenamiento: Entrenamiento
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+    // automaticallyAdjustKeyboardInsets (iOS): deja espacio para el teclado y lleva la vista al campo que se edita
+    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <View>
         <Text style={styles.titulo}>{entrenamiento.objetivo}</Text>
         <Text style={styles.suave}>

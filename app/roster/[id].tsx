@@ -57,7 +57,8 @@ function FormularioJugadora({ inicial, jugadoras }: FormularioProps) {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+    // automaticallyAdjustKeyboardInsets (iOS): deja espacio para el teclado y lleva la vista al campo que se edita
+    <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <Campo etiqueta="Nombre" value={nombre} onChangeText={setNombre} placeholder="Nombre y apellido" />
       <Campo etiqueta="Número" value={numero} onChangeText={setNumero} keyboardType="number-pad" maxLength={2} placeholder="1 a 99" />
 

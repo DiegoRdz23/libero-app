@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { BIBLIOTECA } from "./biblioteca.ts";
+import { BIBLIOTECA, ejerciciosPorFundamento } from "./biblioteca.ts";
 import {
   cambiarDia,
   cambiarHora,
@@ -45,6 +45,19 @@ test("la biblioteca trae los 16 ejercicios del documento base más 2 de vuelta a
   for (const e of BIBLIOTECA) {
     assert.ok(e.objetivo && e.descripcion && e.material, `faltan textos en ${e.id}`);
   }
+});
+
+test("agrupa la biblioteca por fundamento, con el del bloque primero", () => {
+  // Fundamentos en el orden en que aparecen, sin repetir
+  const grupos = (lista: typeof BIBLIOTECA) => [...new Set(lista.map((e) => e.fundamento))];
+  assert.deepEqual(grupos(ejerciciosPorFundamento(null)), [
+    "calentamiento", "saque", "recepcion", "colocacion", "ataque", "bloqueo", "defensa", "juego", "vueltaCalma",
+  ]);
+  const paraVueltaCalma = ejerciciosPorFundamento("vueltaCalma");
+  assert.equal(grupos(paraVueltaCalma)[0], "vueltaCalma");
+  assert.equal(paraVueltaCalma.length, BIBLIOTECA.length);
+  // Cada fundamento queda junto (no se parte en dos grupos)
+  assert.equal(grupos(paraVueltaCalma).length, 9);
 });
 
 test("suma la duración de los tres bloques", () => {
