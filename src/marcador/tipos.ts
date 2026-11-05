@@ -72,6 +72,15 @@ export interface ResumenPartido {
   ganado: boolean;
 }
 
+// Copia de una jugadora tal como estaba el día del partido. Así, si después se edita el roster,
+// las estadísticas de partidos viejos conservan el nombre y el número de ese día.
+export interface JugadoraPartido {
+  id: string;
+  nombre: string;
+  numero: number;
+  rol: string;
+}
+
 export interface Partido {
   id: string;
   rival: string;
@@ -81,4 +90,6 @@ export interface Partido {
   fecha: string; // ISO 8601
   temporadaId: string;
   eventos: Evento[];
+  // Opcional porque los partidos guardados antes de este cambio no la tienen
+  plantilla?: JugadoraPartido[];
 }

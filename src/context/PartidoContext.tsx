@@ -2,14 +2,17 @@
 // después de cada cambio, para no perder nada si la app se cierra a la mitad.
 import { db } from "@/config/firebase";
 import { useSesion } from "@/context/SesionContext";
+import { useJugadoras } from "@/hooks/useJugadoras";
 import { calcularEstado, puedeAgregar } from "@/marcador/logica";
+import { completarPlantilla, crearPlantilla } from "@/marcador/plantilla";
 import { EstadoPartido, Evento, Partido } from "@/marcador/tipos";
 import { almacenDe } from "@/services/almacenLocal";
 import { sincronizarPendientes } from "@/services/partidos";
 import { collection, doc } from "firebase/firestore";
 import { ReactNode, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-export type DatosNuevoPartido = Omit<Partido, "id" | "fecha" | "temporadaId" | "eventos">;
+// La plantilla no la llena la pantalla: el contexto la copia del roster al iniciar el partido
+export type DatosNuevoPartido = Omit<Partido, "id" | "fecha" | "temporadaId" | "eventos" | "plantilla">;
 
 type ResultadoAgregar = { ok: true; estado: EstadoPartido } | { ok: false; motivo: string };
 
@@ -19,7 +22,7 @@ interface PartidoContextValue {
   cargando: boolean;
   iniciar: (datos: DatosNuevoPartido) => Promise<void>;
   agregar: (evento: Evento) => Promise<ResultadoAgregar>;
-  deshacer: () => Promise<void>;
+  deshacer: () => Promise<Evento | null>;
   guardarYTerminar: () => Promise<void>;
   descartar: () => Promise<void>;
 }
@@ -36,6 +39,7 @@ export function usePartido(): PartidoContextValue {
 
 export function PartidoProvider({ children }: { children: ReactNode }) {
   const { entrenador } = useSesion();
+  const { jugadoras } = useJugadoras();
   const uid = entrenador?.uid ?? null;
   const [partido, setPartido] = useState<Partido | null>(null);
   const [cargando, setCargando] = useState(true);
@@ -86,6 +90,8 @@ export function PartidoProvider({ children }: { children: ReactNode }) {
         fecha: new Date().toISOString(),
         temporadaId: entrenador.temporadaActivaId,
         eventos: [],
+        // Copia del roster de hoy, para que las estadísticas no cambien si luego se edita
+        plantilla: crearPlantilla(jugadoras),
       });
     },
 
@@ -95,22 +101,32 @@ export function PartidoProvider({ children }: { children: ReactNode }) {
       const resultado = puedeAgregar(actual.reglas, actual.eventos, evento);
       if (!resultado.ok) return resultado;
 
-      const nuevo = { ...actual, eventos: [...actual.eventos, evento] };
+      const nuevo: Partido = {
+        ...actual,
+        eventos: [...actual.eventos, evento],
+        // Si entra alguien que no estaba en la plantilla (por ejemplo, dada de alta a mitad del partido)
+        plantilla: completarPlantilla(actual.plantilla ?? [], [evento], jugadoras),
+      };
       await actualizar(nuevo);
       return { ok: true, estado: calcularEstado(nuevo.reglas, nuevo.eventos) };
     },
 
+    // Quita el último evento y lo regresa, para que la pantalla pueda decir qué se deshizo
     async deshacer() {
       const actual = partidoRef.current;
-      if (!actual || actual.eventos.length === 0) return;
+      if (!actual || actual.eventos.length === 0) return null;
+      const quitado = actual.eventos[actual.eventos.length - 1];
       await actualizar({ ...actual, eventos: actual.eventos.slice(0, -1) });
+      return quitado;
     },
 
     async guardarYTerminar() {
       const actual = partidoRef.current;
       if (!actual || !entrenador) return;
+      // Se revisan todos los eventos por si el partido empezó antes de que existiera la plantilla
+      const final: Partido = { ...actual, plantilla: completarPlantilla(actual.plantilla ?? [], actual.eventos, jugadoras) };
       // Primero queda como pendiente en el teléfono; luego se intenta subir sin bloquear la pantalla
-      await almacenDe(entrenador.uid).agregarPendiente(actual);
+      await almacenDe(entrenador.uid).agregarPendiente(final);
       await actualizar(null);
       sincronizarPendientes(entrenador.uid);
     },
