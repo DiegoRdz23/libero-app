@@ -1,4 +1,5 @@
 // Reglas del roster que no dependen de React ni de Firebase, para poder probarlas con Node.
+import { combinarPorId } from "../datos/combinar.ts";
 import type { Jugadora } from "../types/jugadora";
 
 // Regresa un mensaje de error, o null si la jugadora es válida.
@@ -15,19 +16,13 @@ export function validarJugadora(jugadora: Omit<Jugadora, "id">, otras: Jugadora[
   return null;
 }
 
-// Junta el roster guardado en el teléfono con lo que acaba de llegar de Firestore.
-// - Si los datos vienen del servidor, son la lista completa y reemplazan a la guardada.
-// - Si vienen de la caché de Firestore (sin señal), pueden estar incompletos: en React Native esa
-//   caché vive en memoria y al reabrir la app está vacía. Por eso solo se agregan o actualizan
-//   jugadoras, sin borrar las que ya estaban guardadas en el teléfono.
-export function combinarRoster(guardado: Jugadora[], recibido: Jugadora[], desdeServidor: boolean): Jugadora[] {
-  if (desdeServidor) return ordenarPorNumero(recibido);
-
-  const porId = new Map(guardado.map((j) => [j.id, j]));
-  for (const jugadora of recibido) porId.set(jugadora.id, jugadora);
-  return ordenarPorNumero([...porId.values()]);
+// Orden del roster: por número de camiseta
+export function compararPorNumero(a: Jugadora, b: Jugadora): number {
+  return a.numero - b.numero;
 }
 
-function ordenarPorNumero(jugadoras: Jugadora[]): Jugadora[] {
-  return [...jugadoras].sort((a, b) => a.numero - b.numero);
+// Junta el roster guardado en el teléfono con lo que llegó de Firestore (ver combinarPorId)
+// y lo deja ordenado por número de camiseta.
+export function combinarRoster(guardado: Jugadora[], recibido: Jugadora[], desdeServidor: boolean): Jugadora[] {
+  return combinarPorId(guardado, recibido, desdeServidor).sort(compararPorNumero);
 }

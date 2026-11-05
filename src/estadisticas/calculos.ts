@@ -42,6 +42,7 @@ export interface ResumenTemporada {
 }
 
 export interface ResumenRival {
+  clave: string; // nombre normalizado, sirve para identificarlo en la navegación
   rival: string; // como se escribió en el partido más reciente
   jugados: number;
   ganados: number;
@@ -80,9 +81,12 @@ function sumarConteo<T extends string>(destino: Record<T, number>, origen: Recor
   for (const clave of Object.keys(origen) as T[]) destino[clave] += origen[clave];
 }
 
+// Marcas de acento que quedan separadas al normalizar en NFD (rango Unicode U+0300 a U+036F)
+const MARCAS_DE_ACENTO = new RegExp(`[${String.fromCodePoint(0x300)}-${String.fromCodePoint(0x36f)}]`, "g");
+
 // Nombre del rival sin mayúsculas, espacios extra ni acentos, para agrupar "Águilas" con "aguilas"
-function normalizarRival(nombre: string): string {
-  return nombre.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+export function normalizarRival(nombre: string): string {
+  return nombre.trim().toLowerCase().normalize("NFD").replace(MARCAS_DE_ACENTO, "");
 }
 
 type EventoPunto = Extract<Evento, { tipo: "punto" }>;
@@ -212,7 +216,7 @@ export function resumirRivales(partidos: Partido[]): ResumenRival[] {
     const clave = normalizarRival(partido.rival);
     let registro = porRival.get(clave);
     if (!registro) {
-      registro = { rival: "", jugados: 0, ganados: 0, perdidos: 0, ultimaFecha: "", numeros: [], numerosMapa: new Map() };
+      registro = { clave, rival: "", jugados: 0, ganados: 0, perdidos: 0, ultimaFecha: "", numeros: [], numerosMapa: new Map() };
       porRival.set(clave, registro);
     }
     // Como se recorren por fecha, el último en escribirse es el más reciente

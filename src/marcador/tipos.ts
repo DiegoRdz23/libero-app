@@ -93,3 +93,7 @@ export interface Partido {
   // Opcional porque los partidos guardados antes de este cambio no la tienen
   plantilla?: JugadoraPartido[];
 }
+
+// Partido terminado tal como se lista en la app: con su resumen y, si todavía no se sube
+// a Firestore (por falta de señal), marcado como pendiente
+export type PartidoGuardado = Partido & { resumen: ResumenPartido; pendiente?: boolean };

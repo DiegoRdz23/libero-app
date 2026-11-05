@@ -33,6 +33,8 @@ function NavegadorRaiz() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="roster" />
         <Stack.Screen name="partido" />
+        <Stack.Screen name="partidos" />
+        <Stack.Screen name="rivales" />
       </Stack.Protected>
 
       {/* Solo sin sesión */}

@@ -1,11 +1,11 @@
 // Subida y lectura de partidos terminados en Firestore (entrenadores/{uid}/partidos/{id}).
 import { db } from "@/config/firebase";
 import { resumirPartido } from "@/marcador/logica";
-import { Partido, ResumenPartido } from "@/marcador/tipos";
+import { Partido, PartidoGuardado } from "@/marcador/tipos";
 import { almacenDe } from "@/services/almacenLocal";
-import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc } from "firebase/firestore";
+import { collection, doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 
-export type PartidoGuardado = Partido & { resumen: ResumenPartido };
+export type { PartidoGuardado };
 
 function coleccionPartidos(uid: string) {
   return collection(db, "entrenadores", uid, "partidos");
@@ -25,17 +25,25 @@ export async function subirPartido(uid: string, partido: Partido): Promise<void>
   });
 }
 
-// Escucha los partidos más recientes, del más nuevo al más viejo
-export function escucharUltimosPartidos(
+// Escucha todos los partidos del entrenador. El orden y el filtro por temporada se hacen en el
+// teléfono: así no hace falta crear índices compuestos en Firestore y la lista sirve sin señal.
+// "desdeServidor" indica si la lista viene confirmada por el servidor (ver combinarPorId).
+export function escucharPartidos(
   uid: string,
-  limite: number,
-  alCambiar: (partidos: PartidoGuardado[]) => void,
+  alCambiar: (partidos: PartidoGuardado[], desdeServidor: boolean) => void,
 ): () => void {
-  const consulta = query(coleccionPartidos(uid), orderBy("fecha", "desc"), limit(limite));
   return onSnapshot(
-    consulta,
-    (instantanea) => alCambiar(instantanea.docs.map((d) => d.data() as PartidoGuardado)),
-    () => alCambiar([]),
+    coleccionPartidos(uid),
+    (instantanea) => {
+      const partidos = instantanea.docs.map((d) => {
+        // "guardadoEn" es un Timestamp de Firestore que la app no usa y no se puede guardar como JSON
+        const { guardadoEn: _guardadoEn, ...partido } = d.data();
+        return partido as PartidoGuardado;
+      });
+      alCambiar(partidos, !instantanea.metadata.fromCache);
+    },
+    // Si falla la lectura no se borra nada: se conserva lo que ya hay en el teléfono
+    () => alCambiar([], false),
   );
 }
 

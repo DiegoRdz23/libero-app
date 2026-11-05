@@ -5,24 +5,29 @@ import { colores } from "@/constants/colores";
 import { usePartido } from "@/context/PartidoContext";
 import { useSesion } from "@/context/SesionContext";
 import { useJugadoras } from "@/hooks/useJugadoras";
-import { PartidoGuardado, escucharUltimosPartidos, sincronizarPendientes } from "@/services/partidos";
+import { usePartidos } from "@/hooks/usePartidos";
+import { sincronizarPendientes } from "@/services/partidos";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useCallback } from "react";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function InicioScreen() {
   const { entrenador, cerrarSesion } = useSesion();
   const { jugadoras } = useJugadoras();
   const { partido: enCurso } = usePartido();
-  const [partidos, setPartidos] = useState<PartidoGuardado[]>([]);
+  const { partidos: todos } = usePartidos();
+  const partidos = todos.slice(0, 5);
   const uid = entrenador?.uid;
 
-  useEffect(() => {
-    if (!uid) return;
-    return escucharUltimosPartidos(uid, 5, setPartidos);
-  }, [uid]);
+  // El ícono de salir está junto al nombre del equipo: se confirma para evitar toques accidentales
+  function confirmarCierre() {
+    Alert.alert("Cerrar sesión", "¿Quieres salir de tu cuenta?", [
+      { text: "Cancelar", style: "cancel" },
+      { text: "Salir", style: "destructive", onPress: cerrarSesion },
+    ]);
+  }
 
   // Cada vez que se entra a Inicio se intentan subir los partidos pendientes
   useFocusEffect(
@@ -38,7 +43,7 @@ export default function InicioScreen() {
       <ScrollView contentContainerStyle={styles.contenido}>
         <View style={styles.encabezado}>
           <Text style={styles.equipo}>{entrenador?.nombreEquipo}</Text>
-          <Pressable onPress={cerrarSesion} hitSlop={10} accessibilityLabel="Cerrar sesión">
+          <Pressable onPress={confirmarCierre} hitSlop={10} accessibilityLabel="Cerrar sesión">
             <Ionicons name="log-out-outline" size={24} color={colores.textoSuave} />
           </Pressable>
         </View>
@@ -60,7 +65,14 @@ export default function InicioScreen() {
           {partidos.length === 0 ? (
             <Text style={styles.suave}>Aún no hay partidos. Crea uno en Marcador.</Text>
           ) : (
-            partidos.map((p, i) => <TarjetaPartido key={p.id} partido={p} ultima={i === partidos.length - 1} />)
+            partidos.map((p, i) => (
+              <TarjetaPartido
+                key={p.id}
+                partido={p}
+                ultima={i === partidos.length - 1}
+                onPress={() => router.push({ pathname: "/partidos/[id]", params: { id: p.id } })}
+              />
+            ))
           )}
         </Tarjeta>
 
