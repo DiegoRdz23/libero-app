@@ -20,7 +20,7 @@ const llavesFaltantes = Object.entries(firebaseConfig)
 
 if (llavesFaltantes.length > 0) {
   console.warn(
-    `[Voleibol] Falta configuración de Firebase (${llavesFaltantes.join(", ")}). ` +
+    `[Líbero] Falta configuración de Firebase (${llavesFaltantes.join(", ")}). ` +
       "Copia `.env.example` a `.env` y pega los valores de Firebase Console.",
   );
 }

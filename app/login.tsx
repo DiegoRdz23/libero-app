@@ -51,7 +51,7 @@ export default function LoginScreen() {
     <SafeAreaView style={styles.pantalla}>
       <KeyboardAvoidingView style={styles.pantalla} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
-          <Text style={styles.titulo}>Voleibol</Text>
+          <Text style={styles.titulo}>Líbero</Text>
           <Text style={styles.subtitulo}>Marcador, estadísticas y entrenamientos de tu equipo</Text>
 
           {modo === "crear" && (

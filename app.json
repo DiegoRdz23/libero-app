@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Voleibol",
-    "slug": "voleibol",
+    "name": "Líbero",
+    "slug": "libero",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "voleibol",
+    "scheme": "libero",
     "userInterfaceStyle": "light",
     "android": {
       "adaptiveIcon": {
@@ -14,7 +14,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.diegordz.libero"
     },
     "web": {
       "output": "static",

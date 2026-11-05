@@ -1,4 +1,4 @@
-# Voleibol
+# Líbero
 
 App móvil (Android e iOS) para entrenadores de voleibol de sala: marcador, estadísticas y entrenamientos.
 
