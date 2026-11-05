@@ -1,1 +1,41 @@
-﻿.superpowers/
+﻿# dependencias
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# nativo
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+/ios
+/android
+
+# Metro
+.metro-health-check*
+
+# logs
+npm-debug.*
+*.log
+
+# macOS
+.DS_Store
+*.pem
+
+# variables de entorno (credenciales de Firebase)
+.env
+.env.local
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# archivos de trabajo de los agentes (planes, bocetos temporales)
+.superpowers/
