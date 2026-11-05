@@ -7,15 +7,22 @@ function coleccionJugadoras(uid: string) {
   return collection(db, "entrenadores", uid, "jugadoras");
 }
 
-// Escucha el roster en tiempo real, ordenado por número de camiseta
-export function escucharJugadoras(uid: string, alCambiar: (jugadoras: Jugadora[]) => void): () => void {
+// Escucha el roster en tiempo real, ordenado por número de camiseta.
+// "desdeServidor" indica si la lista viene confirmada por el servidor (completa) o de la caché
+// local de Firestore, que sin señal puede estar vacía o incompleta.
+export function escucharJugadoras(
+  uid: string,
+  alCambiar: (jugadoras: Jugadora[], desdeServidor: boolean) => void,
+): () => void {
   const consulta = query(coleccionJugadoras(uid), orderBy("numero"));
   return onSnapshot(
     consulta,
     (instantanea) => {
-      alCambiar(instantanea.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Jugadora, "id">) })));
+      const jugadoras = instantanea.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Jugadora, "id">) }));
+      alCambiar(jugadoras, !instantanea.metadata.fromCache);
     },
-    () => alCambiar([]),
+    // Si falla la lectura no se borra nada: se conserva lo que ya hay en el teléfono
+    () => alCambiar([], false),
   );
 }
 
@@ -29,15 +36,4 @@ export async function guardarJugadora(uid: string, jugadora: Omit<Jugadora, "id"
   const referencia = doc(coleccionJugadoras(uid));
   setDoc(referencia, jugadora).catch(() => undefined);
   return referencia.id;
-}
-
-// Regresa un mensaje de error, o null si la jugadora es válida
-export function validarJugadora(jugadora: Omit<Jugadora, "id">, otras: Jugadora[], id?: string): string | null {
-  if (!jugadora.nombre.trim()) return "Escribe el nombre";
-  if (!Number.isInteger(jugadora.numero) || jugadora.numero < 1 || jugadora.numero > 99) {
-    return "El número debe ir del 1 al 99";
-  }
-  const repetida = otras.some((otra) => otra.id !== id && otra.activa && jugadora.activa && otra.numero === jugadora.numero);
-  if (repetida) return `Ya hay una jugadora activa con el número ${jugadora.numero}`;
-  return null;
 }
