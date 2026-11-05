@@ -4,6 +4,8 @@ import { TarjetaPartido } from "@/components/TarjetaPartido";
 import { colores } from "@/constants/colores";
 import { usePartido } from "@/context/PartidoContext";
 import { useSesion } from "@/context/SesionContext";
+import { duracionTotal, etiquetaDia, horaCorta, proximoEntrenamiento } from "@/entrenamientos/logica";
+import { useEntrenamientos } from "@/hooks/useEntrenamientos";
 import { useJugadoras } from "@/hooks/useJugadoras";
 import { usePartidos } from "@/hooks/usePartidos";
 import { sincronizarPendientes } from "@/services/partidos";
@@ -19,6 +21,8 @@ export default function InicioScreen() {
   const { partido: enCurso } = usePartido();
   const { partidos: todos } = usePartidos();
   const partidos = todos.slice(0, 5);
+  const { entrenamientos } = useEntrenamientos();
+  const proximo = proximoEntrenamiento(entrenamientos, new Date());
   const uid = entrenador?.uid;
 
   // El ícono de salir está junto al nombre del equipo: se confirma para evitar toques accidentales
@@ -57,9 +61,25 @@ export default function InicioScreen() {
           </Pressable>
         )}
 
-        <Tarjeta etiqueta="Próximo entrenamiento">
-          <Text style={styles.suave}>Sin entrenamientos programados</Text>
-        </Tarjeta>
+        {/* Próximo entrenamiento: "Hoy", "Mañana" o la fecha, con hora, objetivo y duración */}
+        {proximo ? (
+          <Pressable onPress={() => router.push({ pathname: "/entrenamiento/[id]", params: { id: proximo.id } })}>
+            <Tarjeta etiqueta="Próximo entrenamiento">
+              <Text style={styles.cuando}>
+                {etiquetaDia(new Date(proximo.fecha), new Date())} · {horaCorta(new Date(proximo.fecha))}
+              </Text>
+              <Text style={styles.objetivo}>{proximo.objetivo}</Text>
+              <Text style={styles.suave}>{duracionTotal(proximo)} min</Text>
+            </Tarjeta>
+          </Pressable>
+        ) : (
+          <Pressable onPress={() => router.push({ pathname: "/entrenamiento/[id]", params: { id: "nuevo" } })}>
+            <Tarjeta etiqueta="Próximo entrenamiento">
+              <Text style={styles.suave}>Sin entrenamientos programados.</Text>
+              <Text style={styles.accion}>+ Planear uno</Text>
+            </Tarjeta>
+          </Pressable>
+        )}
 
         <Tarjeta etiqueta="Últimos 5 partidos">
           {partidos.length === 0 ? (
@@ -105,6 +125,9 @@ const styles = StyleSheet.create({
   etiquetaDestacada: { fontSize: 11, fontWeight: "700", letterSpacing: 0.6, color: "#c9cdd2" },
   tituloDestacado: { fontSize: 17, fontWeight: "700", color: "#ffffff" },
   suave: { color: colores.textoSuave },
+  cuando: { fontSize: 13, fontWeight: "700", color: colores.acento },
+  objetivo: { fontSize: 17, fontWeight: "700", color: colores.texto },
+  accion: { color: colores.acento, fontWeight: "600" },
   circulos: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   circulo: { width: 40, height: 40, borderRadius: 20, backgroundColor: colores.borde, alignItems: "center", justifyContent: "center" },
   circuloLibero: { backgroundColor: colores.azulNuestro },
