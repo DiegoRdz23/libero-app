@@ -8,6 +8,7 @@ import {
   mensajeErrorAuth,
   obtenerPerfil,
 } from "@/services/auth";
+import { activarTemporada } from "@/services/temporadas";
 import { Entrenador } from "@/types/entrenador";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { onAuthStateChanged } from "firebase/auth";
@@ -23,6 +24,7 @@ interface SesionContextValue {
   iniciarSesion: (correo: string, contrasena: string) => Promise<boolean>;
   crearCuenta: (datos: DatosCuenta) => Promise<boolean>;
   cerrarSesion: () => Promise<void>;
+  cambiarTemporadaActiva: (temporadaId: string) => Promise<void>;
 }
 
 const SesionContext = createContext<SesionContextValue | null>(null);
@@ -128,6 +130,16 @@ export function SesionProvider({ children }: { children: ReactNode }) {
         setError(null);
         await AsyncStorage.removeItem(CLAVE_PERFIL);
         await cerrarSesionServicio();
+      },
+
+      // Cambia la temporada donde se guardan los partidos nuevos: en Firestore, en la copia
+      // del perfil en el teléfono y en memoria, para que funcione aunque no haya señal
+      async cambiarTemporadaActiva(temporadaId) {
+        if (!entrenador) return;
+        const actualizado = { ...entrenador, temporadaActivaId: temporadaId };
+        activarTemporada(entrenador.uid, temporadaId);
+        setEntrenador(actualizado);
+        await AsyncStorage.setItem(CLAVE_PERFIL, JSON.stringify(actualizado));
       },
     }),
     [entrenador, cargando, error],

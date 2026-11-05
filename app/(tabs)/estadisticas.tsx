@@ -107,6 +107,17 @@ export default function EstadisticasScreen() {
             </View>
           </Tarjeta>
         </Pressable>
+
+        {/* Crear temporadas y elegir en cuál se guardan los partidos nuevos */}
+        <Pressable onPress={() => router.push("/temporadas")} style={({ pressed }) => pressed && styles.presionada}>
+          <Tarjeta>
+            <View style={styles.filaEnlace}>
+              <Ionicons name="calendar-outline" size={20} color={colores.acento} />
+              <Text style={styles.enlace}>Temporadas</Text>
+              <Ionicons name="chevron-forward" size={18} color={colores.textoSuave} />
+            </View>
+          </Tarjeta>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );

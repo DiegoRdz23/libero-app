@@ -36,6 +36,7 @@ function NavegadorRaiz() {
         <Stack.Screen name="partidos" />
         <Stack.Screen name="rivales" />
         <Stack.Screen name="entrenamiento" />
+        <Stack.Screen name="temporadas" />
       </Stack.Protected>
 
       {/* Solo sin sesión */}
