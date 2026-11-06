@@ -32,6 +32,7 @@ export const colores = {
   amarillo: "#C9933D", // pendiente o en espera (solo como fondo o marca)
   amarilloSuave: "#F6ECD8", // fondo de avisos de atención, con texto oscuro encima
   verdeSuave: "#E3EEE7", // fondo de estados positivos, con texto oscuro encima
+  peligroSuave: "#F5E3DF", // fondo de estados de error, con texto oscuro encima
   exito: "#487558", // ganado y confirmado
   peligro: "#A64E42", // error, perdido o acción destructiva
 

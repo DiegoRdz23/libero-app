@@ -13,10 +13,14 @@ export interface FuenteColeccion<T extends { id: string }> {
   comparar: (a: T, b: T) => number; // orden en que se muestran
 }
 
-export function useColeccionLocal<T extends { id: string }>(fuente: FuenteColeccion<T>): { datos: T[]; cargando: boolean } {
+export function useColeccionLocal<T extends { id: string }>(
+  fuente: FuenteColeccion<T>,
+): { datos: T[]; cargando: boolean; enLinea: boolean } {
   const { entrenador } = useSesion();
   const [datos, setDatos] = useState<T[]>([]);
   const [cargando, setCargando] = useState(true);
+  // true si los últimos datos los confirmó el servidor; false si vienen solo del teléfono (sin conexión)
+  const [enLinea, setEnLinea] = useState(false);
   const uid = entrenador?.uid;
 
   useEffect(() => {
@@ -61,6 +65,7 @@ export function useColeccionLocal<T extends { id: string }>(fuente: FuenteColecc
     const dejarDeEscuchar = fuente.escuchar(uid, (recibidos, desdeServidor) => {
       if (desdeServidor) llegoServidor = true;
       else llegoCache = true;
+      if (vigente) setEnLinea(desdeServidor);
       actual = combinarPorId(actual, recibidos, desdeServidor).sort(fuente.comparar);
       respaldar();
       publicar(desdeServidor || copiaLeida);
@@ -72,5 +77,5 @@ export function useColeccionLocal<T extends { id: string }>(fuente: FuenteColecc
     };
   }, [uid, fuente]);
 
-  return { datos, cargando };
+  return { datos, cargando, enLinea };
 }

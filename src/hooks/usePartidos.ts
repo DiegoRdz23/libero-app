@@ -16,9 +16,9 @@ const FUENTE_PARTIDOS: FuenteColeccion<PartidoGuardado> = {
   comparar: compararPorFechaDesc,
 };
 
-export function usePartidos(): { partidos: PartidoGuardado[]; cargando: boolean } {
+export function usePartidos(): { partidos: PartidoGuardado[]; cargando: boolean; enLinea: boolean } {
   const { entrenador } = useSesion();
-  const { datos, cargando } = useColeccionLocal(FUENTE_PARTIDOS);
+  const { datos, cargando, enLinea } = useColeccionLocal(FUENTE_PARTIDOS);
   const [pendientes, setPendientes] = useState<Partido[]>([]);
   const uid = entrenador?.uid;
 
@@ -39,5 +39,5 @@ export function usePartidos(): { partidos: PartidoGuardado[]; cargando: boolean 
   );
 
   const partidos = useMemo(() => unirConPendientes(datos, pendientes), [datos, pendientes]);
-  return { partidos, cargando };
+  return { partidos, cargando, enLinea };
 }
