@@ -1,21 +1,26 @@
 // Pestaña Entrenamientos (sección 5.5 del diseño), con dos apartados:
-// - Planear: próximos entrenamientos, alta de uno nuevo y biblioteca de ejercicios.
+// - Planear: próximos entrenamientos como agenda, alta de uno nuevo y biblioteca de ejercicios.
 // - Historial: entrenamientos pasados con asistencia y calificación; al tocarlos se registra cómo le fue al equipo.
+// Usa las mismas filas de agenda que Inicio ("Pizarra del entrenador", sección 5.5).
 import { Boton } from "@/components/Boton";
 import { Chips } from "@/components/Chips";
+import { FilaAgenda } from "@/components/FilaAgenda";
 import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
+import { espacio, texto } from "@/constants/diseno";
 import { BIBLIOTECA } from "@/entrenamientos/biblioteca";
 import { duracionTotal, etiquetaDia, horaCorta, separarEntrenamientos, textoAsistencia } from "@/entrenamientos/logica";
-import { Entrenamiento } from "@/entrenamientos/tipos";
 import { useEntrenamientos } from "@/hooks/useEntrenamientos";
-import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 type Apartado = "planear" | "historial";
+
+function abrirNuevo() {
+  router.push({ pathname: "/entrenamiento/[id]", params: { id: "nuevo" } });
+}
 
 export default function EntrenamientosScreen() {
   const { entrenamientos, cargando } = useEntrenamientos();
@@ -40,55 +45,73 @@ export default function EntrenamientosScreen() {
           <ActivityIndicator color={colores.acento} style={styles.cargando} />
         ) : apartado === "planear" ? (
           <>
-            <Boton titulo="Nuevo entrenamiento" onPress={() => router.push({ pathname: "/entrenamiento/[id]", params: { id: "nuevo" } })} />
+            <Boton titulo="Nuevo entrenamiento" icono="add-circle-outline" onPress={abrirNuevo} />
 
-            <Tarjeta etiqueta={`Próximos (${proximos.length})`}>
-              {proximos.length === 0 ? (
-                <Text style={styles.suave}>No hay entrenamientos programados.</Text>
-              ) : (
-                proximos.map((e, i) => (
-                  <FilaEntrenamiento
-                    key={e.id}
-                    entrenamiento={e}
-                    ahora={ahora}
-                    detalle={`${duracionTotal(e)} min`}
-                    ultima={i === proximos.length - 1}
-                    onPress={() => router.push({ pathname: "/entrenamiento/[id]", params: { id: e.id } })}
-                  />
-                ))
-              )}
-            </Tarjeta>
-
-            <Pressable onPress={() => router.push("/entrenamiento/biblioteca")} style={({ pressed }) => pressed && styles.presionada}>
-              <Tarjeta>
-                <View style={styles.filaEnlace}>
-                  <Ionicons name="library-outline" size={20} color={colores.acento} />
-                  <Text style={styles.enlace}>Biblioteca de ejercicios ({BIBLIOTECA.length})</Text>
-                  <Ionicons name="chevron-forward" size={18} color={colores.textoSuave} />
-                </View>
+            <Text style={styles.tituloBloque}>Próximos</Text>
+            {proximos.length === 0 ? (
+              <Tarjeta variante="vacio">
+                <Text style={styles.suave}>Aún no hay entrenamientos programados.</Text>
+                <Boton titulo="Planear entrenamiento" variante="secundario" icono="calendar-outline" onPress={abrirNuevo} />
               </Tarjeta>
-            </Pressable>
+            ) : (
+              <Tarjeta variante="agenda">
+                {proximos.map((e, i) => {
+                  const fecha = new Date(e.fecha);
+                  return (
+                    <FilaAgenda
+                      key={e.id}
+                      dia={etiquetaDia(fecha, ahora)}
+                      hora={horaCorta(fecha)}
+                      titulo={e.objetivo}
+                      detalle={`${duracionTotal(e)} min`}
+                      accion="Editar"
+                      onPress={() => router.push({ pathname: "/entrenamiento/[id]", params: { id: e.id } })}
+                      ultima={i === proximos.length - 1}
+                    />
+                  );
+                })}
+              </Tarjeta>
+            )}
+
+            <Tarjeta>
+              <FilaAgenda
+                icono="library-outline"
+                titulo="Biblioteca de ejercicios"
+                detalle={`${BIBLIOTECA.length} ejercicios por fundamento`}
+                onPress={() => router.push("/entrenamiento/biblioteca")}
+                ultima
+              />
+            </Tarjeta>
           </>
+        ) : pasados.length === 0 ? (
+          <Tarjeta variante="vacio">
+            <Text style={styles.suave}>Aquí aparecerán los entrenamientos que ya pasaron, para registrar cómo le fue al equipo.</Text>
+            <Boton titulo="Planear entrenamiento" variante="secundario" icono="calendar-outline" onPress={abrirNuevo} />
+          </Tarjeta>
         ) : (
           <Tarjeta etiqueta="Entrenamientos pasados">
-            {pasados.length === 0 ? (
-              <Text style={styles.suave}>Aquí aparecerán los entrenamientos que ya pasaron.</Text>
-            ) : (
-              pasados.map((e, i) => (
-                <FilaEntrenamiento
+            {pasados.map((e, i) => {
+              const fecha = new Date(e.fecha);
+              const registro = e.registro;
+              return (
+                <FilaAgenda
                   key={e.id}
-                  entrenamiento={e}
-                  ahora={ahora}
+                  dia={etiquetaDia(fecha, ahora)}
+                  hora={horaCorta(fecha)}
+                  titulo={e.objetivo}
                   detalle={
-                    e.registro
-                      ? `Asistencia ${textoAsistencia(e.registro)} · ${"★".repeat(e.registro.calificacion)}${"☆".repeat(5 - e.registro.calificacion)}`
-                      : "Sin registrar · toca para registrar cómo le fue al equipo"
+                    registro
+                      ? `Asistencia ${textoAsistencia(registro)} · calificación ${registro.calificacion} de 5`
+                      : undefined
                   }
-                  ultima={i === pasados.length - 1}
+                  // Sin registro: se avisa con texto e ícono, no solo con color
+                  insignia={registro ? undefined : { texto: "Sin registrar", tono: "alerta", icono: "create-outline" }}
+                  accion={registro ? "Ver" : "Registrar"}
                   onPress={() => router.push({ pathname: "/entrenamiento/registro/[id]", params: { id: e.id } })}
+                  ultima={i === pasados.length - 1}
                 />
-              ))
-            )}
+              );
+            })}
           </Tarjeta>
         )}
       </ScrollView>
@@ -96,45 +119,11 @@ export default function EntrenamientosScreen() {
   );
 }
 
-interface FilaEntrenamientoProps {
-  entrenamiento: Entrenamiento;
-  ahora: Date;
-  detalle: string;
-  ultima: boolean;
-  onPress: () => void;
-}
-
-function FilaEntrenamiento({ entrenamiento, ahora, detalle, ultima, onPress }: FilaEntrenamientoProps) {
-  const fecha = new Date(entrenamiento.fecha);
-  return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.fila, !ultima && styles.separador, pressed && styles.presionada]}>
-      <View style={styles.datos}>
-        <Text style={styles.cuando}>
-          {etiquetaDia(fecha, ahora)} · {horaCorta(fecha)}
-        </Text>
-        <Text style={styles.objetivo} numberOfLines={1}>
-          {entrenamiento.objetivo}
-        </Text>
-        <Text style={styles.suaveChico}>{detalle}</Text>
-      </View>
-      <Ionicons name="chevron-forward" size={16} color={colores.textoSuave} />
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colores.fondo },
-  contenido: { padding: 16, gap: 12 },
-  titulo: { fontSize: 24, fontWeight: "800", color: colores.texto },
+  contenido: { padding: espacio.lg, gap: espacio.lg },
+  titulo: { ...texto.tituloPantalla, color: colores.texto },
+  tituloBloque: { ...texto.tituloBloque, color: colores.texto },
   cargando: { marginTop: 32 },
-  suave: { color: colores.textoSuave },
-  suaveChico: { color: colores.textoSuave, fontSize: 12 },
-  presionada: { opacity: 0.7 },
-  filaEnlace: { flexDirection: "row", alignItems: "center", gap: 10 },
-  enlace: { flex: 1, fontSize: 16, fontWeight: "600", color: colores.texto },
-  fila: { flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 6 },
-  separador: { borderBottomWidth: 1, borderBottomColor: colores.borde },
-  datos: { flex: 1, gap: 1 },
-  cuando: { fontSize: 13, fontWeight: "700", color: colores.acento },
-  objetivo: { fontSize: 15, color: colores.texto, fontWeight: "500" },
+  suave: { color: colores.textoSuave, fontSize: 15 },
 });

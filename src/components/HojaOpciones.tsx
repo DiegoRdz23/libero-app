@@ -35,12 +35,18 @@ export function HojaOpciones({ visible, titulo, opciones, onElegir, onCancelar }
             return (
               <Fragment key={opcion.clave}>
                 {nuevoGrupo && opcion.grupo && (
-                  <View style={[styles.grupo, i > 0 && styles.grupoSeparado]}>
+                  <View style={[styles.grupo, i > 0 && styles.grupoSeparado]} accessibilityRole="header">
                     <View style={[styles.punto, { backgroundColor: opcion.grupo.color }]} />
                     <Text style={[styles.tituloGrupo, { color: opcion.grupo.color }]}>{opcion.grupo.titulo}</Text>
                   </View>
                 )}
-                <Pressable onPress={() => onElegir(opcion.clave)} style={({ pressed }) => [styles.opcion, pressed && styles.presionada]}>
+                <Pressable
+                  onPress={() => onElegir(opcion.clave)}
+                  style={({ pressed }) => [styles.opcion, pressed && styles.presionada]}
+                  accessibilityRole="button"
+                  // El lector de pantalla lee el texto completo, por ejemplo "Pepper en parejas, Calentamiento, 8 min"
+                  accessibilityLabel={[opcion.texto, opcion.grupo?.titulo, opcion.detalle].filter(Boolean).join(", ")}
+                >
                   <Text style={[styles.texto, opcion.destacada && styles.textoDestacado]}>{opcion.texto}</Text>
                   {opcion.detalle && <Text style={styles.detalle}>{opcion.detalle}</Text>}
                 </Pressable>
@@ -57,7 +63,7 @@ export function HojaOpciones({ visible, titulo, opciones, onElegir, onCancelar }
 }
 
 const styles = StyleSheet.create({
-  fondo: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)" },
+  fondo: { flex: 1, backgroundColor: colores.velo },
   hoja: {
     backgroundColor: colores.tarjeta,
     borderTopLeftRadius: 18,
@@ -66,7 +72,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     maxHeight: "75%",
   },
-  titulo: { fontSize: 12, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", color: colores.textoSuave, marginBottom: 8 },
+  titulo: { fontSize: 16, fontWeight: "700", color: colores.texto, marginBottom: 8 },
   lista: { flexGrow: 0 },
   grupo: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 6, paddingBottom: 2 },
   grupoSeparado: { marginTop: 14 },
@@ -78,5 +84,5 @@ const styles = StyleSheet.create({
   textoDestacado: { color: colores.textoSuave, fontStyle: "italic" },
   detalle: { fontSize: 14, color: colores.textoSuave },
   cancelar: { alignItems: "center", paddingVertical: 16 },
-  cancelarTexto: { fontSize: 16, color: colores.pierde, fontWeight: "600" },
+  cancelarTexto: { fontSize: 16, color: colores.peligro, fontWeight: "600" },
 });

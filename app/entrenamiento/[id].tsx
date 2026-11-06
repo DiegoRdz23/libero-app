@@ -222,7 +222,7 @@ function Formulario({ inicial, esNuevo, uid }: { inicial: Entrenamiento; esNuevo
                   accessibilityLabel={`Quitar ${ejercicio.nombre}`}
                   onPress={() => actualizarBloque(bloque, (l) => l.filter((_, j) => j !== i))}
                 >
-                  <Ionicons name="close-circle-outline" size={22} color={colores.pierde} />
+                  <Ionicons name="close-circle-outline" size={22} color={colores.peligro} />
                 </Pressable>
               </View>
             ))}
@@ -241,7 +241,7 @@ function Formulario({ inicial, esNuevo, uid }: { inicial: Entrenamiento; esNuevo
       {!esNuevo && (
         <>
           <Boton titulo="Duplicar para la próxima semana" variante="secundario" onPress={duplicar} />
-          <Boton titulo="Eliminar" variante="secundario" onPress={eliminar} />
+          <Boton titulo="Eliminar" variante="peligro" icono="trash-outline" onPress={eliminar} />
         </>
       )}
 
@@ -293,5 +293,5 @@ const styles = StyleSheet.create({
   agregar: { flexDirection: "row", alignItems: "center", gap: 6, paddingTop: 6 },
   textoAgregar: { color: colores.acento, fontWeight: "600" },
   total: { fontSize: 16, fontWeight: "800", color: colores.texto, textAlign: "center" },
-  error: { color: colores.pierde },
+  error: { color: colores.peligro },
 });

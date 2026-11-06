@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { Jugadora } from "../types/jugadora.ts";
-import { combinarRoster, validarJugadora } from "./roster.ts";
+import { agruparPorRol, combinarRoster, validarJugadora } from "./roster.ts";
 
 function jugadora(id: string, numero: number, extra: Partial<Jugadora> = {}): Jugadora {
   return { id, nombre: `Jugadora ${id}`, numero, rol: "receptora", activa: true, ...extra };
@@ -43,4 +43,26 @@ test("valida nombre, número y repetidos entre activas", () => {
   assert.equal(validarJugadora({ ...base, numero: 7 }, guardado, "b"), null);
   // Una inactiva puede repetir número
   assert.equal(validarJugadora({ ...base, numero: 7, activa: false }, guardado), null);
+});
+
+test("agrupa el roster por rol y deja a las inactivas al final", () => {
+  const roster = [
+    jugadora("a", 1, { rol: "colocadora" }),
+    jugadora("b", 6, { rol: "libero" }),
+    jugadora("c", 7, { rol: "central" }),
+    jugadora("d", 9, { rol: "colocadora", activa: false }),
+    jugadora("e", 4, { rol: "receptora" }),
+  ];
+  assert.deepEqual(
+    agruparPorRol(roster).map((g) => [g.titulo, g.data.map((j) => j.id)]),
+    [
+      ["Colocadoras", ["a"]],
+      ["Centrales", ["c"]],
+      ["Receptoras-atacantes", ["e"]],
+      ["Líberos", ["b"]],
+      ["Inactivas", ["d"]],
+    ],
+  );
+  // Sin jugadoras no hay grupos
+  assert.deepEqual(agruparPorRol([]), []);
 });

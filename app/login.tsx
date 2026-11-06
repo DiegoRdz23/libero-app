@@ -1,6 +1,7 @@
 // Pantalla de acceso: iniciar sesión o crear la cuenta del entrenador con el nombre de su equipo.
 import { Boton } from "@/components/Boton";
 import { Campo } from "@/components/Campo";
+import { Marca } from "@/components/Marca";
 import { colores } from "@/constants/colores";
 import { useSesion } from "@/context/SesionContext";
 import { useState } from "react";
@@ -51,8 +52,8 @@ export default function LoginScreen() {
     <SafeAreaView style={styles.pantalla}>
       <KeyboardAvoidingView style={styles.pantalla} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
-          <Text style={styles.titulo}>Líbero</Text>
-          <Text style={styles.subtitulo}>Marcador, estadísticas y entrenamientos de tu equipo</Text>
+          <Marca grande />
+          <Text style={styles.subtitulo}>La pizarra de tu equipo: marcador, estadísticas y entrenamientos en un solo lugar.</Text>
 
           {modo === "crear" && (
             <>
@@ -88,9 +89,8 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colores.fondo },
   contenido: { padding: 24, gap: 16, flexGrow: 1, justifyContent: "center" },
-  titulo: { fontSize: 32, fontWeight: "800", color: colores.texto },
   subtitulo: { fontSize: 15, color: colores.textoSuave, marginBottom: 8 },
-  error: { color: colores.pierde, fontSize: 14 },
-  cambiar: { alignItems: "center", paddingVertical: 8 },
+  error: { color: colores.peligro, fontSize: 14 },
+  cambiar: { alignItems: "center", justifyContent: "center", minHeight: 44 },
   cambiarTexto: { color: colores.acento, fontWeight: "600" },
 });

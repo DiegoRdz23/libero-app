@@ -2,7 +2,10 @@
 // Debajo están deshacer, tiempos, sustituciones y la líbero.
 import { HojaCaptura } from "@/components/HojaCaptura";
 import { HojaOpciones, Opcion } from "@/components/HojaOpciones";
+import { InsigniaEstado } from "@/components/InsigniaEstado";
+import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
+import { ALTURA_TACTIL, espacio, radio } from "@/constants/diseno";
 import { usePartido } from "@/context/PartidoContext";
 import { useSesion } from "@/context/SesionContext";
 import { useJugadoras } from "@/hooks/useJugadoras";
@@ -191,63 +194,109 @@ function Juego() {
           </View>
         )}
 
+        {/* Modo de captura del partido: se elige al crearlo y no cambia, así que se muestra para saber
+            si al registrar un punto se pedirá también el tipo (competencia) o solo la jugadora (escuela) */}
+        <InsigniaEstado
+          texto={partido.modo === "competencia" ? "Modo competencia: jugadora y tipo de punto" : "Modo escuela: solo jugadora"}
+          tono="neutral"
+          icono={partido.modo === "competencia" ? "stats-chart-outline" : "school-outline"}
+        />
+
+        {/* Marcador. Se conserva el acomodo del diseño original (nuestro equipo arriba a la izquierda y el
+            rival abajo a la derecha), pero con filas flexibles en lugar de una altura fija y posiciones
+            absolutas, para que funcione en teléfonos pequeños y con el texto del sistema agrandado. */}
         <View style={styles.marcador}>
-          {/* Nuestro equipo: arriba a la izquierda */}
           <View style={[styles.equipo, styles.nuestro]}>
-            <Text style={styles.nombreEquipo} numberOfLines={1}>
+            <Text style={styles.nombreEquipo} numberOfLines={2} maxFontSizeMultiplier={1.3}>
               {estado.saque === "nuestro" ? "● " : ""}
               {entrenador?.nombreEquipo}
             </Text>
-            <Text style={[styles.puntos, { color: colores.azulNuestro }]}>{estado.puntos.nuestro}</Text>
-            <Pressable style={[styles.botonPunto, { backgroundColor: colores.azulNuestro }]} onPress={() => setCapturando("nuestro")}>
-              <Text style={styles.botonPuntoTexto}>+ Punto nuestro</Text>
+            <Text style={[styles.puntos, { color: colores.azulNuestro }]} maxFontSizeMultiplier={1.2}>
+              {estado.puntos.nuestro}
+            </Text>
+            <Pressable
+              style={({ pressed }) => [styles.botonPunto, { backgroundColor: colores.azulNuestro }, pressed && styles.presionado]}
+              onPress={() => setCapturando("nuestro")}
+              accessibilityRole="button"
+              accessibilityLabel={`Punto nuestro. Vamos ${estado.puntos.nuestro} a ${estado.puntos.rival}`}
+            >
+              <Text style={styles.botonPuntoTexto} maxFontSizeMultiplier={1.3}>
+                + Punto nuestro
+              </Text>
             </Pressable>
           </View>
 
-          <Text style={styles.saque}>{sacadora ? `Saca ${etiqueta(sacadora)}` : `Saca ${partido.rival}`}</Text>
+          <Text style={styles.saque} maxFontSizeMultiplier={1.3}>
+            {sacadora ? `Saca ${etiqueta(sacadora)}` : `Saca ${partido.rival}`}
+          </Text>
 
-          {/* Rival: abajo a la derecha */}
           <View style={[styles.equipo, styles.rival]}>
-            <Text style={styles.nombreEquipo} numberOfLines={1}>
+            <Text style={styles.nombreEquipo} numberOfLines={2} maxFontSizeMultiplier={1.3}>
               {estado.saque === "rival" ? "● " : ""}
               {partido.rival}
             </Text>
-            <Text style={[styles.puntos, { color: colores.rojoRival }]}>{estado.puntos.rival}</Text>
-            <Pressable style={[styles.botonPunto, { backgroundColor: colores.rojoRival }]} onPress={() => setCapturando("rival")}>
-              <Text style={styles.botonPuntoTexto}>+ Punto rival</Text>
+            <Text style={[styles.puntos, { color: colores.naranjaRival }]} maxFontSizeMultiplier={1.2}>
+              {estado.puntos.rival}
+            </Text>
+            <Pressable
+              style={({ pressed }) => [styles.botonPunto, { backgroundColor: colores.naranjaRival }, pressed && styles.presionado]}
+              onPress={() => setCapturando("rival")}
+              accessibilityRole="button"
+              accessibilityLabel={`Punto de ${partido.rival}. Van ${estado.puntos.rival} a ${estado.puntos.nuestro}`}
+            >
+              <Text style={styles.botonPuntoTexto} maxFontSizeMultiplier={1.3}>
+                + Punto rival
+              </Text>
             </Pressable>
           </View>
         </View>
 
-        <Pressable style={styles.deshacer} onPress={deshacerUltimo} disabled={partido.eventos.length === 0}>
+        <Pressable
+          style={styles.deshacer}
+          onPress={deshacerUltimo}
+          disabled={partido.eventos.length === 0}
+          accessibilityRole="button"
+          accessibilityLabel="Deshacer el último registro"
+          accessibilityState={{ disabled: partido.eventos.length === 0 }}
+        >
           <Ionicons name="arrow-undo-outline" size={18} color={colores.acento} />
           <Text style={styles.deshacerTexto}>Deshacer</Text>
         </Pressable>
 
-        <View style={styles.acciones}>
-          <Accion
-            texto={`Tiempo nuestro (${estado.tiemposUsados.nuestro}/${reglas.tiemposPorSet})`}
-            onPress={() => registrar({ tipo: "tiempo", lado: "nuestro" })}
-          />
-          <Accion
-            texto={`Tiempo rival (${estado.tiemposUsados.rival}/${reglas.tiemposPorSet})`}
-            onPress={() => registrar({ tipo: "tiempo", lado: "rival" })}
-          />
-          <Accion
-            texto={`Sustitución (${estado.sustitucionesUsadas}/${reglas.sustitucionesPorSet})`}
-            onPress={() => setHoja({ tipo: "saleSustitucion" })}
-          />
-          <Accion texto={estado.libero ? "Sale líbero" : "Entra líbero"} onPress={botonLibero} />
-        </View>
+        {/* Acciones secundarias del set: tiempos, sustituciones y líbero */}
+        <Tarjeta etiqueta="Acciones del set">
+          <View style={styles.acciones}>
+            <Accion
+              icono="pause-circle-outline"
+              texto={`Tiempo nuestro (${estado.tiemposUsados.nuestro}/${reglas.tiemposPorSet})`}
+              onPress={() => registrar({ tipo: "tiempo", lado: "nuestro" })}
+            />
+            <Accion
+              icono="pause-circle-outline"
+              texto={`Tiempo rival (${estado.tiemposUsados.rival}/${reglas.tiemposPorSet})`}
+              onPress={() => registrar({ tipo: "tiempo", lado: "rival" })}
+            />
+            <Accion
+              icono="swap-horizontal-outline"
+              texto={`Sustitución (${estado.sustitucionesUsadas}/${reglas.sustitucionesPorSet})`}
+              onPress={() => setHoja({ tipo: "saleSustitucion" })}
+            />
+            <Accion icono="shield-outline" texto={estado.libero ? "Sale líbero" : "Entra líbero"} onPress={botonLibero} />
+          </View>
+        </Tarjeta>
 
-        <Text style={styles.etiqueta}>EN CANCHA</Text>
-        <View style={styles.enCancha}>
-          {rotacion.map((id, i) => (
-            <Text key={`${id}-${i}`} style={[styles.jugadoraCancha, id === estado.libero?.liberoId && styles.liberoCancha]}>
-              {i + 1}: {etiqueta(id)}
-            </Text>
-          ))}
-        </View>
+        <Tarjeta etiqueta="En cancha">
+          {rotacion.map((id, i) => {
+            const esLibero = id === estado.libero?.liberoId;
+            return (
+              <Text key={`${id}-${i}`} style={[styles.jugadoraCancha, esLibero && styles.liberoCancha]}>
+                {i + 1}. {etiqueta(id)}
+                {/* La líbero se marca con texto, no solo con color */}
+                {esLibero ? " (líbero)" : ""}
+              </Text>
+            );
+          })}
+        </Tarjeta>
       </ScrollView>
 
       <HojaCaptura
@@ -273,9 +322,11 @@ function Juego() {
   );
 }
 
-function Accion({ texto, onPress }: { texto: string; onPress: () => void }) {
+function Accion({ texto, icono, onPress }: { texto: string; icono: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
   return (
-    <Pressable style={({ pressed }) => [styles.accion, pressed && { opacity: 0.7 }]} onPress={onPress}>
+    <Pressable style={({ pressed }) => [styles.accion, pressed && styles.presionado]} onPress={onPress} accessibilityRole="button">
+      {/* El texto ya describe la acción y el contador, por ejemplo "Tiempo nuestro (1/2)" */}
+      <Ionicons name={icono} size={18} color={colores.acento} />
       <Text style={styles.accionTexto}>{texto}</Text>
     </Pressable>
   );
@@ -283,25 +334,52 @@ function Accion({ texto, onPress }: { texto: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colores.fondo },
-  contenido: { padding: 16, gap: 12 },
-  aviso: { backgroundColor: colores.acento, borderRadius: 10, padding: 10 },
-  avisoTexto: { color: "#ffffff", fontWeight: "700", textAlign: "center" },
-  marcador: { height: 380, backgroundColor: colores.tarjeta, borderRadius: 16, borderWidth: 1, borderColor: colores.borde },
-  equipo: { position: "absolute", width: "52%", alignItems: "center", gap: 4 },
-  nuestro: { top: 14, left: 12 },
-  rival: { bottom: 14, right: 12 },
-  nombreEquipo: { fontSize: 14, fontWeight: "600", color: colores.texto },
+  contenido: { padding: espacio.lg, gap: espacio.md },
+  aviso: { backgroundColor: colores.acento, borderRadius: radio.boton, padding: espacio.md },
+  avisoTexto: { color: colores.blanco, fontWeight: "700", textAlign: "center" },
+  marcador: {
+    backgroundColor: colores.tarjeta,
+    borderRadius: radio.tarjeta,
+    borderWidth: 1,
+    borderColor: colores.borde,
+    padding: espacio.md,
+    gap: espacio.sm,
+  },
+  equipo: { width: "58%", minWidth: 150, alignItems: "center", gap: espacio.xs },
+  nuestro: { alignSelf: "flex-start" },
+  rival: { alignSelf: "flex-end" },
+  nombreEquipo: { fontSize: 14, fontWeight: "600", color: colores.texto, textAlign: "center" },
   puntos: { fontSize: 72, fontWeight: "800", lineHeight: 80 },
-  botonPunto: { width: "100%", borderRadius: 12, paddingVertical: 14, alignItems: "center" },
-  botonPuntoTexto: { color: "#ffffff", fontWeight: "800", fontSize: 15 },
-  saque: { position: "absolute", top: "50%", left: 0, right: 0, textAlign: "center", color: colores.textoSuave, fontSize: 13 },
-  deshacer: { flexDirection: "row", alignSelf: "center", alignItems: "center", gap: 6, padding: 8 },
-  deshacerTexto: { color: colores.acento, fontWeight: "700" },
-  acciones: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  accion: { flexBasis: "48%", flexGrow: 1, backgroundColor: colores.tarjeta, borderWidth: 1, borderColor: colores.borde, borderRadius: 10, paddingVertical: 12, alignItems: "center" },
-  accionTexto: { color: colores.texto, fontWeight: "600", fontSize: 13 },
-  etiqueta: { fontSize: 11, fontWeight: "700", letterSpacing: 0.6, color: colores.textoSuave, marginTop: 4 },
-  enCancha: { gap: 2 },
-  jugadoraCancha: { color: colores.texto, fontSize: 13 },
+  botonPunto: {
+    alignSelf: "stretch",
+    minHeight: ALTURA_TACTIL + 8,
+    borderRadius: radio.boton,
+    paddingVertical: espacio.md,
+    paddingHorizontal: espacio.sm,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  botonPuntoTexto: { color: colores.blanco, fontWeight: "800", fontSize: 16, textAlign: "center" },
+  presionado: { opacity: 0.75 },
+  saque: { textAlign: "center", color: colores.textoSuave, fontSize: 13 },
+  deshacer: { flexDirection: "row", alignSelf: "center", alignItems: "center", gap: 6, minHeight: ALTURA_TACTIL, paddingHorizontal: espacio.lg },
+  deshacerTexto: { color: colores.acento, fontWeight: "700", fontSize: 15 },
+  acciones: { flexDirection: "row", flexWrap: "wrap", gap: espacio.sm },
+  accion: {
+    flexBasis: "47%",
+    flexGrow: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    minHeight: ALTURA_TACTIL,
+    backgroundColor: colores.fondo,
+    borderWidth: 1,
+    borderColor: colores.borde,
+    borderRadius: radio.boton,
+    paddingHorizontal: espacio.sm,
+  },
+  accionTexto: { color: colores.texto, fontWeight: "600", fontSize: 13, flexShrink: 1 },
+  jugadoraCancha: { color: colores.texto, fontSize: 14 },
   liberoCancha: { color: colores.azulNuestro, fontWeight: "700" },
 });

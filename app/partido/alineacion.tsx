@@ -100,6 +100,6 @@ const styles = StyleSheet.create({
   contenido: { padding: 16, gap: 14 },
   titulo: { fontSize: 20, fontWeight: "800", color: colores.texto },
   ayuda: { fontSize: 13, color: colores.textoSuave },
-  aviso: { fontSize: 15, color: colores.pierde },
+  aviso: { fontSize: 15, color: colores.peligro },
   etiqueta: { fontSize: 13, fontWeight: "600", color: colores.textoSuave },
 });

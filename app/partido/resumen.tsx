@@ -26,7 +26,7 @@ export default function ResumenScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.contenido}>
-      <Text style={[styles.resultado, { color: ganamos ? colores.gana : colores.pierde }]}>{ganamos ? "¡Ganamos!" : "Perdimos"}</Text>
+      <Text style={[styles.resultado, { color: ganamos ? colores.exito : colores.peligro }]}>{ganamos ? "¡Ganamos!" : "Perdimos"}</Text>
       <Text style={styles.sets}>
         {entrenador?.nombreEquipo} {estado.setsGanados.nuestro} – {estado.setsGanados.rival} {partido.rival}
       </Text>
@@ -35,7 +35,7 @@ export default function ResumenScreen() {
         {estado.marcadoresSets.map((m, i) => (
           <View key={i} style={styles.fila}>
             <Text style={styles.set}>Set {i + 1}</Text>
-            <Text style={[styles.marcador, { color: m.nuestro > m.rival ? colores.gana : colores.pierde }]}>
+            <Text style={[styles.marcador, { color: m.nuestro > m.rival ? colores.exito : colores.peligro }]}>
               {m.nuestro} – {m.rival}
             </Text>
           </View>

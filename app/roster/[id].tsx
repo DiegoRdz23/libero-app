@@ -1,6 +1,7 @@
 // Formulario para dar de alta o editar una jugadora. El id "nueva" indica alta.
 import { Boton } from "@/components/Boton";
 import { Campo } from "@/components/Campo";
+import { Chips } from "@/components/Chips";
 import { colores } from "@/constants/colores";
 import { useSesion } from "@/context/SesionContext";
 import { useJugadoras } from "@/hooks/useJugadoras";
@@ -9,7 +10,7 @@ import { guardarJugadora } from "@/services/jugadoras";
 import { ETIQUETAS_ROL, Jugadora, Rol } from "@/types/jugadora";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 
 const ROLES = Object.keys(ETIQUETAS_ROL) as Rol[];
 
@@ -63,13 +64,7 @@ function FormularioJugadora({ inicial, jugadoras }: FormularioProps) {
       <Campo etiqueta="Número" value={numero} onChangeText={setNumero} keyboardType="number-pad" maxLength={2} placeholder="1 a 99" />
 
       <Text style={styles.etiqueta}>Rol</Text>
-      <View style={styles.roles}>
-        {ROLES.map((opcion) => (
-          <Pressable key={opcion} onPress={() => setRol(opcion)} style={[styles.chip, rol === opcion && styles.chipActivo]}>
-            <Text style={[styles.chipTexto, rol === opcion && styles.chipTextoActivo]}>{ETIQUETAS_ROL[opcion]}</Text>
-          </Pressable>
-        ))}
-      </View>
+      <Chips<Rol> opciones={ROLES.map((opcion) => ({ valor: opcion, texto: ETIQUETAS_ROL[opcion] }))} seleccion={rol} onCambiar={setRol} />
 
       <View style={styles.filaSwitch}>
         <Text style={styles.textoSwitch}>Activa</Text>
@@ -87,12 +82,7 @@ const styles = StyleSheet.create({
   vacio: { textAlign: "center", color: colores.textoSuave, marginTop: 32 },
   contenido: { padding: 16, gap: 16 },
   etiqueta: { fontSize: 13, fontWeight: "600", color: colores.textoSuave },
-  roles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { borderRadius: 20, borderWidth: 1, borderColor: colores.borde, backgroundColor: colores.tarjeta, paddingHorizontal: 14, paddingVertical: 8 },
-  chipActivo: { backgroundColor: colores.acento, borderColor: colores.acento },
-  chipTexto: { color: colores.texto },
-  chipTextoActivo: { color: "#ffffff", fontWeight: "600" },
   filaSwitch: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   textoSwitch: { fontSize: 16, color: colores.texto },
-  error: { color: colores.pierde },
+  error: { color: colores.peligro },
 });

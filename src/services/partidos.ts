@@ -28,12 +28,15 @@ export async function subirPartido(uid: string, partido: Partido): Promise<void>
 // Escucha todos los partidos del entrenador. El orden y el filtro por temporada se hacen en el
 // teléfono: así no hace falta crear índices compuestos en Firestore y la lista sirve sin señal.
 // "desdeServidor" indica si la lista viene confirmada por el servidor (ver combinarPorId).
+// includeMetadataChanges hace que también avise cuando solo cambia la conexión (por ejemplo, al perder
+// la señal), aunque los partidos sean los mismos: así Inicio puede mostrar "Sin conexión".
 export function escucharPartidos(
   uid: string,
   alCambiar: (partidos: PartidoGuardado[], desdeServidor: boolean) => void,
 ): () => void {
   return onSnapshot(
     coleccionPartidos(uid),
+    { includeMetadataChanges: true },
     (instantanea) => {
       const partidos = instantanea.docs.map((d) => {
         // "guardadoEn" es un Timestamp de Firestore que la app no usa y no se puede guardar como JSON
