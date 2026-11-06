@@ -5,6 +5,7 @@
 import { Boton } from "@/components/Boton";
 import { FilaAgenda } from "@/components/FilaAgenda";
 import { InsigniaEstado, TonoEstado } from "@/components/InsigniaEstado";
+import { Marca } from "@/components/Marca";
 import { Metricas } from "@/components/Metricas";
 import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
@@ -90,12 +91,7 @@ export default function InicioScreen() {
         {/* 1. Encabezado: marca, estado de sincronización, saludo y equipo */}
         <View style={styles.bloque}>
           <View style={styles.filaMarca}>
-            <View style={styles.marca}>
-              <View style={styles.logo}>
-                <Text style={styles.letraLogo}>L</Text>
-              </View>
-              <Text style={styles.nombreMarca}>Líbero</Text>
-            </View>
+            <Marca />
             <View style={styles.filaMarca}>
               <InsigniaEstado texto={sincronizacion.texto} {...ESTILO_SINCRONIZACION[sincronizacion.tipo]} />
               <Pressable onPress={confirmarCierre} hitSlop={12} accessibilityRole="button" accessibilityLabel="Cerrar sesión">
@@ -258,10 +254,6 @@ const styles = StyleSheet.create({
   bloque: { gap: espacio.md },
   // Encabezado
   filaMarca: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: espacio.md },
-  marca: { flexDirection: "row", alignItems: "center", gap: espacio.sm },
-  logo: { width: 28, height: 28, borderRadius: 8, backgroundColor: colores.acento, alignItems: "center", justifyContent: "center" },
-  letraLogo: { color: colores.blanco, fontWeight: "800", fontSize: 16 },
-  nombreMarca: { fontSize: 16, fontWeight: "800", color: colores.acento },
   saludo: { fontSize: 15, fontWeight: "500", color: colores.textoSuave },
   equipo: { ...texto.tituloPantalla, color: colores.texto, marginTop: -espacio.sm },
   // Bloques

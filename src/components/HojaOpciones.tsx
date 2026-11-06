@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     maxHeight: "75%",
   },
-  titulo: { fontSize: 12, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", color: colores.textoSuave, marginBottom: 8 },
+  titulo: { fontSize: 16, fontWeight: "700", color: colores.texto, marginBottom: 8 },
   lista: { flexGrow: 0 },
   grupo: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 6, paddingBottom: 2 },
   grupoSeparado: { marginTop: 14 },

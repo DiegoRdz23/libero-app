@@ -42,7 +42,7 @@ export function TarjetaPartido({ partido, ultima, onPress }: TarjetaPartidoProps
 }
 
 const styles = StyleSheet.create({
-  fila: { flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 6 },
+  fila: { flexDirection: "row", alignItems: "center", paddingVertical: 8, gap: 6, minHeight: 48 },
   separador: { borderBottomWidth: 1, borderBottomColor: colores.borde },
   presionada: { opacity: 0.6 },
   datos: { flex: 1 },
