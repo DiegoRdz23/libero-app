@@ -242,11 +242,13 @@ Tiene dos pestañas **[Diego]**:
 | `textoSuave` | `#7c7b77` | Etiquetas y texto secundario |
 | `borde` | `#d9d7d2` | Bordes y separadores |
 | `acento` | `#3f4a55` | Tarjeta destacada y pestaña activa |
-| `azulNuestro` | `#6d8fb5` | Botón y puntos del equipo propio |
-| `rojoRival` | `#c8694f` | Botón y puntos del rival |
+| `azulNuestro` | `#4e729a` | Botón y puntos del equipo propio (originalmente `#6d8fb5`; ver nota) |
+| `rojoRival` | `#b25238` | Botón y puntos del rival (originalmente `#c8694f`; ver nota) |
 | `gana` / `pierde` | `#557a55` / `#a64b3c` | Resultados G/P |
 
 **[Claude]** Si el texto blanco sobre `azulNuestro` o `rojoRival` no alcanza un contraste legible (4.5:1 para texto normal), se oscurece el tono sin cambiar el color.
+
+**Aplicado el 5 de noviembre de 2026 [Diego]:** los tonos originales daban 3.36:1 (azul) y 3.76:1 (rojo) con texto blanco. Se oscurecieron sin cambiar el matiz a `#4e729a` y `#b25238`, que dan 5.0:1 con texto blanco y 4.6:1 como texto sobre las tarjetas.
 
 Los bocetos aprobados están en [`bocetos/pantallas-v1.html`](bocetos/pantallas-v1.html) (acomodo de las cuatro pantallas) y [`bocetos/colores-v1.html`](bocetos/colores-v1.html) (paletas; la elegida es la combinación descrita arriba). Sirven como referencia de acomodo, no de detalle visual. Hay dos cambios que no aparecen en los bocetos: la opción "Error del rival" del botón azul (5.2.3) y la paleta final de esta sección.
 

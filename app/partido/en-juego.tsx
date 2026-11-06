@@ -199,7 +199,12 @@ function Juego() {
               {entrenador?.nombreEquipo}
             </Text>
             <Text style={[styles.puntos, { color: colores.azulNuestro }]}>{estado.puntos.nuestro}</Text>
-            <Pressable style={[styles.botonPunto, { backgroundColor: colores.azulNuestro }]} onPress={() => setCapturando("nuestro")}>
+            <Pressable
+              style={[styles.botonPunto, { backgroundColor: colores.azulNuestro }]}
+              onPress={() => setCapturando("nuestro")}
+              accessibilityRole="button"
+              accessibilityLabel={`Punto nuestro. Vamos ${estado.puntos.nuestro} a ${estado.puntos.rival}`}
+            >
               <Text style={styles.botonPuntoTexto}>+ Punto nuestro</Text>
             </Pressable>
           </View>
@@ -213,13 +218,25 @@ function Juego() {
               {partido.rival}
             </Text>
             <Text style={[styles.puntos, { color: colores.rojoRival }]}>{estado.puntos.rival}</Text>
-            <Pressable style={[styles.botonPunto, { backgroundColor: colores.rojoRival }]} onPress={() => setCapturando("rival")}>
+            <Pressable
+              style={[styles.botonPunto, { backgroundColor: colores.rojoRival }]}
+              onPress={() => setCapturando("rival")}
+              accessibilityRole="button"
+              accessibilityLabel={`Punto de ${partido.rival}. Van ${estado.puntos.rival} a ${estado.puntos.nuestro}`}
+            >
               <Text style={styles.botonPuntoTexto}>+ Punto rival</Text>
             </Pressable>
           </View>
         </View>
 
-        <Pressable style={styles.deshacer} onPress={deshacerUltimo} disabled={partido.eventos.length === 0}>
+        <Pressable
+          style={styles.deshacer}
+          onPress={deshacerUltimo}
+          disabled={partido.eventos.length === 0}
+          accessibilityRole="button"
+          accessibilityLabel="Deshacer el último registro"
+          accessibilityState={{ disabled: partido.eventos.length === 0 }}
+        >
           <Ionicons name="arrow-undo-outline" size={18} color={colores.acento} />
           <Text style={styles.deshacerTexto}>Deshacer</Text>
         </Pressable>
@@ -275,7 +292,8 @@ function Juego() {
 
 function Accion({ texto, onPress }: { texto: string; onPress: () => void }) {
   return (
-    <Pressable style={({ pressed }) => [styles.accion, pressed && { opacity: 0.7 }]} onPress={onPress}>
+    <Pressable style={({ pressed }) => [styles.accion, pressed && { opacity: 0.7 }]} onPress={onPress} accessibilityRole="button">
+      {/* El texto ya describe la acción y el contador, por ejemplo "Tiempo nuestro (1/2)" */}
       <Text style={styles.accionTexto}>{texto}</Text>
     </Pressable>
   );

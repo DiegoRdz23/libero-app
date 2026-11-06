@@ -26,7 +26,7 @@ export default function RosterScreen() {
               style={[styles.fila, !item.activa && styles.inactiva]}
             >
               <View style={[styles.numero, item.rol === "libero" && styles.numeroLibero]}>
-                <Text style={styles.numeroTexto}>{item.numero}</Text>
+                <Text style={[styles.numeroTexto, item.rol === "libero" && styles.numeroTextoLibero]}>{item.numero}</Text>
               </View>
               <View style={styles.datos}>
                 <Text style={styles.nombre}>{item.nombre}</Text>
@@ -65,6 +65,8 @@ const styles = StyleSheet.create({
   numero: { width: 40, height: 40, borderRadius: 20, backgroundColor: colores.borde, alignItems: "center", justifyContent: "center" },
   numeroLibero: { backgroundColor: colores.azulNuestro },
   numeroTexto: { fontWeight: "800", color: colores.texto },
+  // Número en blanco sobre el azul de la líbero: el texto oscuro no alcanzaría el contraste mínimo
+  numeroTextoLibero: { color: "#ffffff" },
   datos: { flex: 1 },
   nombre: { fontSize: 16, fontWeight: "600", color: colores.texto },
   rol: { fontSize: 13, color: colores.textoSuave },

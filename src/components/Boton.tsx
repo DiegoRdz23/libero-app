@@ -27,6 +27,9 @@ export function Boton({ titulo, onPress, variante = "acento", deshabilitado, car
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={titulo}
+      // Anuncia si el botón está deshabilitado o procesando (por ejemplo, mientras se guarda)
+      accessibilityState={{ disabled: !!inactivo, busy: !!cargando }}
       onPress={onPress}
       disabled={inactivo}
       style={({ pressed }) => [

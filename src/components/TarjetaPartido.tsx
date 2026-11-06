@@ -14,7 +14,10 @@ interface TarjetaPartidoProps {
 
 export function TarjetaPartido({ partido, ultima, onPress }: TarjetaPartidoProps) {
   const { resumen } = partido;
-  const resultado = `${resumen.ganado ? "G" : "P"} ${resumen.setsNuestro}-${resumen.setsRival}`;
+  // Texto completo e ícono además del color, para que el resultado se entienda sin depender del color
+  const resultado = `${resumen.ganado ? "Ganado" : "Perdido"} · ${resumen.setsNuestro}-${resumen.setsRival}`;
+  const colorResultado = resumen.ganado ? colores.gana : colores.pierde;
+  const fecha = formatoFecha.format(new Date(partido.fecha));
 
   return (
     <Pressable
@@ -22,15 +25,17 @@ export function TarjetaPartido({ partido, ultima, onPress }: TarjetaPartidoProps
       disabled={!onPress}
       style={({ pressed }) => [styles.fila, !ultima && styles.separador, pressed && styles.presionada]}
       accessibilityRole={onPress ? "button" : undefined}
+      accessibilityLabel={`Contra ${partido.rival}, ${fecha}. ${resultado}${partido.pendiente ? ". Pendiente de subir" : ""}`}
     >
       <View style={styles.datos}>
         <Text style={styles.rival}>vs {partido.rival}</Text>
         <Text style={styles.fecha}>
-          {formatoFecha.format(new Date(partido.fecha))}
+          {fecha}
           {partido.pendiente ? " · pendiente de subir" : ""}
         </Text>
       </View>
-      <Text style={[styles.resultado, { color: resumen.ganado ? colores.gana : colores.pierde }]}>{resultado}</Text>
+      <Ionicons name={resumen.ganado ? "checkmark-circle" : "close-circle"} size={16} color={colorResultado} />
+      <Text style={[styles.resultado, { color: colorResultado }]}>{resultado}</Text>
       {onPress && <Ionicons name="chevron-forward" size={16} color={colores.textoSuave} />}
     </Pressable>
   );

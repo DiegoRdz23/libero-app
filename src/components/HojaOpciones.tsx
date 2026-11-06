@@ -35,12 +35,18 @@ export function HojaOpciones({ visible, titulo, opciones, onElegir, onCancelar }
             return (
               <Fragment key={opcion.clave}>
                 {nuevoGrupo && opcion.grupo && (
-                  <View style={[styles.grupo, i > 0 && styles.grupoSeparado]}>
+                  <View style={[styles.grupo, i > 0 && styles.grupoSeparado]} accessibilityRole="header">
                     <View style={[styles.punto, { backgroundColor: opcion.grupo.color }]} />
                     <Text style={[styles.tituloGrupo, { color: opcion.grupo.color }]}>{opcion.grupo.titulo}</Text>
                   </View>
                 )}
-                <Pressable onPress={() => onElegir(opcion.clave)} style={({ pressed }) => [styles.opcion, pressed && styles.presionada]}>
+                <Pressable
+                  onPress={() => onElegir(opcion.clave)}
+                  style={({ pressed }) => [styles.opcion, pressed && styles.presionada]}
+                  accessibilityRole="button"
+                  // El lector de pantalla lee el texto completo, por ejemplo "Pepper en parejas, Calentamiento, 8 min"
+                  accessibilityLabel={[opcion.texto, opcion.grupo?.titulo, opcion.detalle].filter(Boolean).join(", ")}
+                >
                   <Text style={[styles.texto, opcion.destacada && styles.textoDestacado]}>{opcion.texto}</Text>
                   {opcion.detalle && <Text style={styles.detalle}>{opcion.detalle}</Text>}
                 </Pressable>

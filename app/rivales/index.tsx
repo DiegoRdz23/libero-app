@@ -33,11 +33,15 @@ export default function RivalesScreen() {
               {item.jugados} {item.jugados === 1 ? "partido" : "partidos"} · último el {formatoFecha.format(new Date(item.ultimaFecha))}
             </Text>
           </View>
-          <Text style={styles.balance}>
-            <Text style={{ color: colores.gana }}>G {item.ganados}</Text>
-            {"  "}
-            <Text style={{ color: colores.pierde }}>P {item.perdidos}</Text>
-          </Text>
+          {/* Texto completo, no solo "G" y "P" con color */}
+          <View style={styles.balance}>
+            <Text style={[styles.balanceTexto, { color: colores.gana }]}>
+              {item.ganados} {item.ganados === 1 ? "ganado" : "ganados"}
+            </Text>
+            <Text style={[styles.balanceTexto, { color: colores.pierde }]}>
+              {item.perdidos} {item.perdidos === 1 ? "perdido" : "perdidos"}
+            </Text>
+          </View>
           <Ionicons name="chevron-forward" size={16} color={colores.textoSuave} />
         </Pressable>
       )}
@@ -63,5 +67,6 @@ const styles = StyleSheet.create({
   datos: { flex: 1 },
   nombre: { fontSize: 16, fontWeight: "600", color: colores.texto },
   detalle: { fontSize: 12, color: colores.textoSuave },
-  balance: { fontSize: 14, fontWeight: "800" },
+  balance: { alignItems: "flex-end" },
+  balanceTexto: { fontSize: 13, fontWeight: "800" },
 });

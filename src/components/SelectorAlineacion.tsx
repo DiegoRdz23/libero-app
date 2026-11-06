@@ -36,7 +36,15 @@ export function SelectorAlineacion({ posiciones, candidatas, onCambiar }: Select
   function casilla(indice: number) {
     const jugadora = posiciones[indice] ? porId.get(posiciones[indice] as string) : undefined;
     return (
-      <Pressable key={indice} onPress={() => setEditando(indice)} style={[styles.casilla, jugadora && styles.ocupada]}>
+      <Pressable
+        key={indice}
+        onPress={() => setEditando(indice)}
+        style={[styles.casilla, jugadora && styles.ocupada]}
+        accessibilityRole="button"
+        // Por ejemplo "Posición 1: #1 Valeria Treviño" o "Posición 4: vacía"
+        accessibilityLabel={`Posición ${indice + 1}: ${jugadora ? `#${jugadora.numero} ${jugadora.nombre}` : "vacía"}`}
+        accessibilityHint={jugadora ? "Toca para cambiar a la jugadora" : "Toca para elegir a la jugadora"}
+      >
         <Text style={styles.posicion}>{indice + 1}</Text>
         {jugadora ? (
           <>

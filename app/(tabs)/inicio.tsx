@@ -1,4 +1,5 @@
 // Inicio (dashboard): partido en curso, próximo entrenamiento, últimos 5 partidos y roster.
+import { Boton } from "@/components/Boton";
 import { Tarjeta } from "@/components/Tarjeta";
 import { TarjetaPartido } from "@/components/TarjetaPartido";
 import { colores } from "@/constants/colores";
@@ -52,13 +53,20 @@ export default function InicioScreen() {
           </Pressable>
         </View>
 
-        {enCurso && (
-          <Pressable onPress={() => router.push("/partido/en-juego")}>
+        {/* Acción principal: continuar el partido en curso o empezar uno nuevo */}
+        {enCurso ? (
+          <Pressable
+            onPress={() => router.push("/partido/en-juego")}
+            accessibilityRole="button"
+            accessibilityLabel={`Partido en curso contra ${enCurso.rival}. Continuar`}
+          >
             <Tarjeta estilo={styles.destacada}>
               <Text style={styles.etiquetaDestacada}>PARTIDO EN CURSO</Text>
               <Text style={styles.tituloDestacado}>vs {enCurso.rival} · Continuar</Text>
             </Tarjeta>
           </Pressable>
+        ) : (
+          <Boton titulo="Nuevo partido" onPress={() => router.push("/(tabs)/marcador")} />
         )}
 
         {/* Próximo entrenamiento: "Hoy", "Mañana" o la fecha, con hora, objetivo y duración */}
@@ -104,7 +112,7 @@ export default function InicioScreen() {
               <View style={styles.circulos}>
                 {activas.map((j) => (
                   <View key={j.id} style={[styles.circulo, j.rol === "libero" && styles.circuloLibero]}>
-                    <Text style={styles.numero}>{j.numero}</Text>
+                    <Text style={[styles.numero, j.rol === "libero" && styles.numeroLibero]}>{j.numero}</Text>
                   </View>
                 ))}
               </View>
@@ -132,4 +140,6 @@ const styles = StyleSheet.create({
   circulo: { width: 40, height: 40, borderRadius: 20, backgroundColor: colores.borde, alignItems: "center", justifyContent: "center" },
   circuloLibero: { backgroundColor: colores.azulNuestro },
   numero: { fontWeight: "800", color: colores.texto },
+  // Número en blanco sobre el azul de la líbero: el texto oscuro no alcanzaría el contraste mínimo
+  numeroLibero: { color: "#ffffff" },
 });
