@@ -30,8 +30,8 @@ export default function DetalleRivalScreen() {
 
       <Tarjeta etiqueta="Historial">
         <FilaDato etiqueta="Partidos jugados" valor={rival.jugados} />
-        <FilaDato etiqueta="Ganados" valor={rival.ganados} colorValor={colores.gana} />
-        <FilaDato etiqueta="Perdidos" valor={rival.perdidos} colorValor={colores.pierde} ultima />
+        <FilaDato etiqueta="Ganados" valor={rival.ganados} colorValor={colores.exito} />
+        <FilaDato etiqueta="Perdidos" valor={rival.perdidos} colorValor={colores.peligro} ultima />
       </Tarjeta>
 
       <Tarjeta etiqueta="Números que más nos anotaron">

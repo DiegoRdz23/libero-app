@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
   encabezado: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },
   equipo: { fontSize: 24, fontWeight: "800", color: colores.texto, flex: 1 },
   destacada: { backgroundColor: colores.acento, borderColor: colores.acento },
-  etiquetaDestacada: { fontSize: 11, fontWeight: "700", letterSpacing: 0.6, color: "#c9cdd2" },
-  tituloDestacado: { fontSize: 17, fontWeight: "700", color: "#ffffff" },
+  etiquetaDestacada: { fontSize: 11, fontWeight: "700", letterSpacing: 0.6, color: colores.sobreAcentoSuave },
+  tituloDestacado: { fontSize: 17, fontWeight: "700", color: colores.blanco },
   suave: { color: colores.textoSuave },
   cuando: { fontSize: 13, fontWeight: "700", color: colores.acento },
   objetivo: { fontSize: 17, fontWeight: "700", color: colores.texto },
@@ -141,5 +141,5 @@ const styles = StyleSheet.create({
   circuloLibero: { backgroundColor: colores.azulNuestro },
   numero: { fontWeight: "800", color: colores.texto },
   // Número en blanco sobre el azul de la líbero: el texto oscuro no alcanzaría el contraste mínimo
-  numeroLibero: { color: "#ffffff" },
+  numeroLibero: { color: colores.blanco },
 });

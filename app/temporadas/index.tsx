@@ -95,11 +95,11 @@ const styles = StyleSheet.create({
   presionada: { opacity: 0.6 },
   nombre: { fontSize: 16, color: colores.texto, flex: 1 },
   insignia: { backgroundColor: colores.acento, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 3 },
-  textoInsignia: { color: "#ffffff", fontSize: 12, fontWeight: "700" },
+  textoInsignia: { color: colores.blanco, fontSize: 12, fontWeight: "700" },
   accion: { color: colores.acento, fontSize: 13, fontWeight: "600" },
   filaSwitch: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   textoSwitch: { fontSize: 15, color: colores.texto },
-  error: { color: colores.pierde },
+  error: { color: colores.peligro },
   nota: { flexDirection: "row", gap: 6, alignItems: "center", paddingHorizontal: 4 },
   textoNota: { flex: 1, fontSize: 13, color: colores.textoSuave },
 });

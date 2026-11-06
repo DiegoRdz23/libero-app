@@ -16,7 +16,7 @@ export function TarjetaPartido({ partido, ultima, onPress }: TarjetaPartidoProps
   const { resumen } = partido;
   // Texto completo e ícono además del color, para que el resultado se entienda sin depender del color
   const resultado = `${resumen.ganado ? "Ganado" : "Perdido"} · ${resumen.setsNuestro}-${resumen.setsRival}`;
-  const colorResultado = resumen.ganado ? colores.gana : colores.pierde;
+  const colorResultado = resumen.ganado ? colores.exito : colores.peligro;
   const fecha = formatoFecha.format(new Date(partido.fecha));
 
   return (

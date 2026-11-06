@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   suave: { color: colores.textoSuave },
   etiqueta: { fontSize: 13, fontWeight: "600", color: colores.textoSuave },
   ayuda: { fontSize: 13, color: colores.textoSuave },
-  error: { color: colores.pierde },
+  error: { color: colores.peligro },
   sugerencias: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: -6 },
   sugerencia: { borderRadius: 14, backgroundColor: colores.borde, paddingHorizontal: 10, paddingVertical: 5 },
   textoSugerencia: { fontSize: 13, color: colores.texto },

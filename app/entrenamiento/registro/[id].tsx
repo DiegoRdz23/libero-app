@@ -129,5 +129,5 @@ const styles = StyleSheet.create({
   filaAsistencia: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 2 },
   nombre: { fontSize: 15, color: colores.texto },
   estrellas: { flexDirection: "row", gap: 8, justifyContent: "center" },
-  error: { color: colores.pierde },
+  error: { color: colores.peligro },
 });

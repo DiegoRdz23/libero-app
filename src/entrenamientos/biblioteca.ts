@@ -18,10 +18,10 @@ export const ETIQUETAS_FUNDAMENTO: Record<Fundamento, string> = {
 };
 
 // Color del título de cada fundamento en la biblioteca y al agregar ejercicios.
-// Son tonos oscuros para que el texto se lea sobre el fondo de las tarjetas (#f7f6f3) con un
+// Son tonos oscuros para que el texto se lea sobre el fondo (#F3F0E8) y las tarjetas (#FFFDF7) con un
 // contraste de al menos 4.5:1, el mínimo de accesibilidad para texto normal.
 export const COLORES_FUNDAMENTO: Record<Fundamento, string> = {
-  calentamiento: "#946512", // ocre
+  calentamiento: "#8C6011", // ocre
   saque: "#3c6590", // azul
   recepcion: "#3d6b3d", // verde
   colocacion: "#6b4c8c", // morado

@@ -41,7 +41,7 @@ export default function DetallePartidoScreen() {
 
       {/* Resultado */}
       <View style={styles.resultado}>
-        <Text style={[styles.marcador, { color: resumen.ganado ? colores.gana : colores.pierde }]}>
+        <Text style={[styles.marcador, { color: resumen.ganado ? colores.exito : colores.peligro }]}>
           {resumen.ganado ? "Ganado" : "Perdido"} {resumen.setsNuestro} – {resumen.setsRival}
         </Text>
         <Text style={styles.fecha}>{formatoFecha.format(new Date(partido.fecha))}</Text>
@@ -57,7 +57,7 @@ export default function DetallePartidoScreen() {
             key={i}
             etiqueta={`Set ${i + 1}`}
             valor={`${m.nuestro} – ${m.rival}`}
-            colorValor={m.nuestro > m.rival ? colores.gana : colores.pierde}
+            colorValor={m.nuestro > m.rival ? colores.exito : colores.peligro}
             ultima={i === estadisticas.marcadores.length - 1}
           />
         ))}
@@ -85,7 +85,7 @@ export default function DetallePartidoScreen() {
               key={j.jugadoraId}
               etiqueta={etiqueta(j)}
               valor={j.errores}
-              colorValor={colores.pierde}
+              colorValor={colores.peligro}
               detalle={competencia ? desglose(j.tiposError, ETIQUETAS_ERROR) : undefined}
               ultima={i === conErrores.length - 1}
             />

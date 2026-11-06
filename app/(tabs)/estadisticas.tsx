@@ -60,8 +60,8 @@ export default function EstadisticasScreen() {
             <Tarjeta etiqueta={nombreTemporada}>
               <View style={styles.cifras}>
                 <Cifra valor={resumen.jugados} texto="Jugados" />
-                <Cifra valor={resumen.ganados} texto="Ganados" color={colores.gana} />
-                <Cifra valor={resumen.perdidos} texto="Perdidos" color={colores.pierde} />
+                <Cifra valor={resumen.ganados} texto="Ganados" color={colores.exito} />
+                <Cifra valor={resumen.perdidos} texto="Perdidos" color={colores.peligro} />
               </View>
               <Text style={styles.suaveCentro}>
                 Sets ganados {resumen.setsGanados} · perdidos {resumen.setsPerdidos}

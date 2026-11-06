@@ -217,9 +217,9 @@ function Juego() {
               {estado.saque === "rival" ? "● " : ""}
               {partido.rival}
             </Text>
-            <Text style={[styles.puntos, { color: colores.rojoRival }]}>{estado.puntos.rival}</Text>
+            <Text style={[styles.puntos, { color: colores.naranjaRival }]}>{estado.puntos.rival}</Text>
             <Pressable
-              style={[styles.botonPunto, { backgroundColor: colores.rojoRival }]}
+              style={[styles.botonPunto, { backgroundColor: colores.naranjaRival }]}
               onPress={() => setCapturando("rival")}
               accessibilityRole="button"
               accessibilityLabel={`Punto de ${partido.rival}. Van ${estado.puntos.rival} a ${estado.puntos.nuestro}`}
@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colores.fondo },
   contenido: { padding: 16, gap: 12 },
   aviso: { backgroundColor: colores.acento, borderRadius: 10, padding: 10 },
-  avisoTexto: { color: "#ffffff", fontWeight: "700", textAlign: "center" },
+  avisoTexto: { color: colores.blanco, fontWeight: "700", textAlign: "center" },
   marcador: { height: 380, backgroundColor: colores.tarjeta, borderRadius: 16, borderWidth: 1, borderColor: colores.borde },
   equipo: { position: "absolute", width: "52%", alignItems: "center", gap: 4 },
   nuestro: { top: 14, left: 12 },
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   nombreEquipo: { fontSize: 14, fontWeight: "600", color: colores.texto },
   puntos: { fontSize: 72, fontWeight: "800", lineHeight: 80 },
   botonPunto: { width: "100%", borderRadius: 12, paddingVertical: 14, alignItems: "center" },
-  botonPuntoTexto: { color: "#ffffff", fontWeight: "800", fontSize: 15 },
+  botonPuntoTexto: { color: colores.blanco, fontWeight: "800", fontSize: 15 },
   saque: { position: "absolute", top: "50%", left: 0, right: 0, textAlign: "center", color: colores.textoSuave, fontSize: 13 },
   deshacer: { flexDirection: "row", alignSelf: "center", alignItems: "center", gap: 6, padding: 8 },
   deshacerTexto: { color: colores.acento, fontWeight: "700" },

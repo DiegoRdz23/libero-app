@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   contenido: { padding: 24, gap: 16, flexGrow: 1, justifyContent: "center" },
   titulo: { fontSize: 32, fontWeight: "800", color: colores.texto },
   subtitulo: { fontSize: 15, color: colores.textoSuave, marginBottom: 8 },
-  error: { color: colores.pierde, fontSize: 14 },
+  error: { color: colores.peligro, fontSize: 14 },
   cambiar: { alignItems: "center", paddingVertical: 8 },
   cambiarTexto: { color: colores.acento, fontWeight: "600" },
 });

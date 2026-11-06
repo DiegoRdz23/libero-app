@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   numeroLibero: { backgroundColor: colores.azulNuestro },
   numeroTexto: { fontWeight: "800", color: colores.texto },
   // Número en blanco sobre el azul de la líbero: el texto oscuro no alcanzaría el contraste mínimo
-  numeroTextoLibero: { color: "#ffffff" },
+  numeroTextoLibero: { color: colores.blanco },
   datos: { flex: 1 },
   nombre: { fontSize: 16, fontWeight: "600", color: colores.texto },
   rol: { fontSize: 13, color: colores.textoSuave },

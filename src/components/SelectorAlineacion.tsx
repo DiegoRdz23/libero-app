@@ -86,11 +86,11 @@ export function SelectorAlineacion({ posiciones, candidatas, onCambiar }: Select
 
 const styles = StyleSheet.create({
   red: { height: 22, backgroundColor: colores.acento, borderTopLeftRadius: 10, borderTopRightRadius: 10, alignItems: "center", justifyContent: "center" },
-  redTexto: { color: "#ffffff", fontSize: 11, fontWeight: "700", letterSpacing: 2 },
+  redTexto: { color: colores.blanco, fontSize: 11, fontWeight: "700", letterSpacing: 2 },
   cancha: { backgroundColor: colores.tarjeta, borderWidth: 1, borderColor: colores.borde, borderBottomLeftRadius: 10, borderBottomRightRadius: 10, padding: 8, gap: 8 },
   fila: { flexDirection: "row", gap: 8 },
   casilla: { flex: 1, height: 92, borderRadius: 10, borderWidth: 1, borderStyle: "dashed", borderColor: colores.textoSuave, alignItems: "center", justifyContent: "center", padding: 4 },
-  ocupada: { borderStyle: "solid", borderColor: colores.azulNuestro, backgroundColor: "#eef2f7" },
+  ocupada: { borderStyle: "solid", borderColor: colores.azulNuestro, backgroundColor: colores.azulSuave },
   posicion: { position: "absolute", top: 4, left: 6, fontSize: 11, color: colores.textoSuave, fontWeight: "700" },
   numero: { fontSize: 20, fontWeight: "800", color: colores.texto },
   nombre: { fontSize: 12, color: colores.textoSuave },

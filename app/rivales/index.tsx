@@ -35,10 +35,10 @@ export default function RivalesScreen() {
           </View>
           {/* Texto completo, no solo "G" y "P" con color */}
           <View style={styles.balance}>
-            <Text style={[styles.balanceTexto, { color: colores.gana }]}>
+            <Text style={[styles.balanceTexto, { color: colores.exito }]}>
               {item.ganados} {item.ganados === 1 ? "ganado" : "ganados"}
             </Text>
-            <Text style={[styles.balanceTexto, { color: colores.pierde }]}>
+            <Text style={[styles.balanceTexto, { color: colores.peligro }]}>
               {item.perdidos} {item.perdidos === 1 ? "perdido" : "perdidos"}
             </Text>
           </View>

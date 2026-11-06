@@ -63,7 +63,7 @@ export function HojaOpciones({ visible, titulo, opciones, onElegir, onCancelar }
 }
 
 const styles = StyleSheet.create({
-  fondo: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)" },
+  fondo: { flex: 1, backgroundColor: colores.velo },
   hoja: {
     backgroundColor: colores.tarjeta,
     borderTopLeftRadius: 18,
@@ -84,5 +84,5 @@ const styles = StyleSheet.create({
   textoDestacado: { color: colores.textoSuave, fontStyle: "italic" },
   detalle: { fontSize: 14, color: colores.textoSuave },
   cancelar: { alignItems: "center", paddingVertical: 16 },
-  cancelarTexto: { fontSize: 16, color: colores.pierde, fontWeight: "600" },
+  cancelarTexto: { fontSize: 16, color: colores.peligro, fontWeight: "600" },
 });
