@@ -1,10 +1,14 @@
 // Pestaña Estadísticas (sección 5.3 del diseño): resumen de la temporada, máximas anotadoras,
 // lista de partidos y acceso al apartado de rivales.
+import { Boton } from "@/components/Boton";
 import { Chips } from "@/components/Chips";
+import { FilaAgenda } from "@/components/FilaAgenda";
 import { FilaDato } from "@/components/FilaDato";
+import { Metricas } from "@/components/Metricas";
 import { Tarjeta } from "@/components/Tarjeta";
 import { TarjetaPartido } from "@/components/TarjetaPartido";
 import { colores } from "@/constants/colores";
+import { espacio, texto } from "@/constants/diseno";
 import { useSesion } from "@/context/SesionContext";
 import { resumirTemporada } from "@/estadisticas/calculos";
 import { ETIQUETAS_PUNTO, desglose } from "@/estadisticas/formato";
@@ -12,10 +16,9 @@ import { filtrarPorTemporada } from "@/estadisticas/partidos";
 import { useEtiquetaJugadora } from "@/hooks/useEtiquetaJugadora";
 import { usePartidos } from "@/hooks/usePartidos";
 import { useTemporadas } from "@/hooks/useTemporadas";
-import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // Cuántas anotadoras se muestran en el resumen
@@ -52,17 +55,21 @@ export default function EstadisticasScreen() {
         {cargando && partidos.length === 0 ? (
           <ActivityIndicator color={colores.acento} style={styles.cargando} />
         ) : deLaTemporada.length === 0 ? (
-          <Tarjeta etiqueta={nombreTemporada}>
-            <Text style={styles.suave}>Todavía no hay partidos en esta temporada. Juega uno en Marcador.</Text>
+          <Tarjeta etiqueta={nombreTemporada} variante="vacio">
+            <Text style={styles.suave}>Todavía no hay partidos en esta temporada.</Text>
+            <Boton titulo="Nuevo partido" variante="secundario" icono="add-circle-outline" onPress={() => router.push("/(tabs)/marcador")} />
           </Tarjeta>
         ) : (
           <>
+            {/* Resumen de la temporada como bloque de métricas: el color acompaña al texto y al ícono */}
             <Tarjeta etiqueta={nombreTemporada}>
-              <View style={styles.cifras}>
-                <Cifra valor={resumen.jugados} texto="Jugados" />
-                <Cifra valor={resumen.ganados} texto="Ganados" color={colores.exito} />
-                <Cifra valor={resumen.perdidos} texto="Perdidos" color={colores.peligro} />
-              </View>
+              <Metricas
+                metricas={[
+                  { valor: resumen.jugados, texto: "Jugados" },
+                  { valor: resumen.ganados, texto: "Ganados", color: colores.exito, icono: "checkmark-circle" },
+                  { valor: resumen.perdidos, texto: "Perdidos", color: colores.peligro, icono: "close-circle" },
+                ]}
+              />
               <Text style={styles.suaveCentro}>
                 Sets ganados {resumen.setsGanados} · perdidos {resumen.setsPerdidos}
               </Text>
@@ -97,54 +104,32 @@ export default function EstadisticasScreen() {
           </>
         )}
 
-        {/* Apartado de rivales (sección 5.4): incluye partidos de todas las temporadas */}
-        <Pressable onPress={() => router.push("/rivales")} style={({ pressed }) => pressed && styles.presionada}>
-          <Tarjeta>
-            <View style={styles.filaEnlace}>
-              <Ionicons name="people-outline" size={20} color={colores.acento} />
-              <Text style={styles.enlace}>Rivales</Text>
-              <Ionicons name="chevron-forward" size={18} color={colores.textoSuave} />
-            </View>
-          </Tarjeta>
-        </Pressable>
-
-        {/* Crear temporadas y elegir en cuál se guardan los partidos nuevos */}
-        <Pressable onPress={() => router.push("/temporadas")} style={({ pressed }) => pressed && styles.presionada}>
-          <Tarjeta>
-            <View style={styles.filaEnlace}>
-              <Ionicons name="calendar-outline" size={20} color={colores.acento} />
-              <Text style={styles.enlace}>Temporadas</Text>
-              <Ionicons name="chevron-forward" size={18} color={colores.textoSuave} />
-            </View>
-          </Tarjeta>
-        </Pressable>
+        {/* Accesos secundarios: rivales (sección 5.4, de todas las temporadas) y gestión de temporadas */}
+        <Tarjeta>
+          <FilaAgenda
+            icono="people-outline"
+            titulo="Rivales"
+            detalle="Historial contra cada equipo"
+            onPress={() => router.push("/rivales")}
+          />
+          <FilaAgenda
+            icono="calendar-outline"
+            titulo="Temporadas"
+            detalle="Crear y elegir la temporada activa"
+            onPress={() => router.push("/temporadas")}
+            ultima
+          />
+        </Tarjeta>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
-// Número grande con su texto debajo
-function Cifra({ valor, texto, color }: { valor: number; texto: string; color?: string }) {
-  return (
-    <View style={styles.cifra}>
-      <Text style={[styles.cifraValor, color ? { color } : null]}>{valor}</Text>
-      <Text style={styles.cifraTexto}>{texto}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colores.fondo },
-  contenido: { padding: 16, gap: 12 },
-  titulo: { fontSize: 24, fontWeight: "800", color: colores.texto },
+  contenido: { padding: espacio.lg, gap: espacio.lg },
+  titulo: { ...texto.tituloPantalla, color: colores.texto },
   cargando: { marginTop: 32 },
-  suave: { color: colores.textoSuave },
+  suave: { color: colores.textoSuave, fontSize: 15 },
   suaveCentro: { color: colores.textoSuave, textAlign: "center", fontSize: 13 },
-  cifras: { flexDirection: "row", justifyContent: "space-around", paddingVertical: 4 },
-  cifra: { alignItems: "center" },
-  cifraValor: { fontSize: 28, fontWeight: "800", color: colores.texto },
-  cifraTexto: { fontSize: 12, color: colores.textoSuave },
-  presionada: { opacity: 0.7 },
-  filaEnlace: { flexDirection: "row", alignItems: "center", gap: 10 },
-  enlace: { flex: 1, fontSize: 16, fontWeight: "600", color: colores.texto },
 });

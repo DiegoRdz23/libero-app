@@ -22,7 +22,11 @@ interface TarjetaProps {
 export function Tarjeta({ etiqueta, variante = "neutral", children, estilo }: TarjetaProps) {
   return (
     <View style={[styles.tarjeta, estilosVariante[variante], estilo]}>
-      {etiqueta && <Text style={[styles.etiqueta, variante === "principal" && styles.etiquetaPrincipal]}>{etiqueta}</Text>}
+      {etiqueta && (
+        <Text style={[styles.etiqueta, variante === "principal" && styles.etiquetaPrincipal, variante === "alerta" && styles.etiquetaAlerta]}>
+          {etiqueta}
+        </Text>
+      )}
       {children}
     </View>
   );
@@ -39,6 +43,8 @@ const styles = StyleSheet.create({
   },
   etiqueta: { fontSize: 14, fontWeight: "700", color: colores.textoSuave },
   etiquetaPrincipal: { color: colores.sobreAcentoSuave },
+  // Sobre el fondo amarillo suave, el gris secundario no alcanza el contraste: se usa el texto principal
+  etiquetaAlerta: { color: colores.texto },
 });
 
 const estilosVariante = StyleSheet.create({
