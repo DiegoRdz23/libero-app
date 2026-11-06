@@ -2,6 +2,7 @@
 // Debajo están deshacer, tiempos, sustituciones y la líbero.
 import { HojaCaptura } from "@/components/HojaCaptura";
 import { HojaOpciones, Opcion } from "@/components/HojaOpciones";
+import { InsigniaEstado } from "@/components/InsigniaEstado";
 import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
 import { ALTURA_TACTIL, espacio, radio } from "@/constants/diseno";
@@ -192,6 +193,14 @@ function Juego() {
             <Text style={styles.avisoTexto}>{aviso}</Text>
           </View>
         )}
+
+        {/* Modo de captura del partido: se elige al crearlo y no cambia, así que se muestra para saber
+            si al registrar un punto se pedirá también el tipo (competencia) o solo la jugadora (escuela) */}
+        <InsigniaEstado
+          texto={partido.modo === "competencia" ? "Modo competencia: jugadora y tipo de punto" : "Modo escuela: solo jugadora"}
+          tono="neutral"
+          icono={partido.modo === "competencia" ? "stats-chart-outline" : "school-outline"}
+        />
 
         {/* Marcador. Se conserva el acomodo del diseño original (nuestro equipo arriba a la izquierda y el
             rival abajo a la derecha), pero con filas flexibles en lugar de una altura fija y posiciones
