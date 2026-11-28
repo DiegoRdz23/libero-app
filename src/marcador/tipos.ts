@@ -92,6 +92,9 @@ export interface Partido {
   eventos: Evento[];
   // Opcional porque los partidos guardados antes de este cambio no la tienen
   plantilla?: JugadoraPartido[];
+  // true si se capturó después desde una hoja (solo el marcador por set): el orden de sus puntos
+  // es inventado, así que no se muestra la gráfica de ventaja
+  capturadoDeHoja?: boolean;
 }
 
 // Partido terminado tal como se lista en la app: con su resumen y, si todavía no se sube
