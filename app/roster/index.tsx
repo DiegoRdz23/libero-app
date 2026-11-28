@@ -28,14 +28,14 @@ export default function RosterScreen() {
           ListHeaderComponent={
             jugadoras.length > 0 ? (
               <Text style={styles.resumen}>
-                {activas} {activas === 1 ? "jugadora activa" : "jugadoras activas"} de {jugadoras.length}
+                {activas} {activas === 1 ? "jugador activo" : "jugadores activos"} de {jugadoras.length}
               </Text>
             ) : undefined
           }
           ListEmptyComponent={
             <View style={styles.vacio}>
               <Ionicons name="people-outline" size={40} color={colores.textoSuave} />
-              <Text style={styles.textoVacio}>Todavía no hay jugadoras. Agrega la primera con el botón de abajo.</Text>
+              <Text style={styles.textoVacio}>Todavía no hay jugadores. Agrega el primero con el botón de abajo.</Text>
             </View>
           }
           renderSectionHeader={({ section }) => <Text style={styles.seccion}>{section.titulo}</Text>}
@@ -46,7 +46,7 @@ export default function RosterScreen() {
                 onPress={() => router.push({ pathname: "/roster/[id]", params: { id: item.id } })}
                 style={({ pressed }) => [styles.fila, !item.activa && styles.inactiva, pressed && styles.presionada]}
                 accessibilityRole="button"
-                accessibilityLabel={`#${item.numero} ${item.nombre}, ${ETIQUETAS_ROL[item.rol]}${item.activa ? "" : ", inactiva"}`}
+                accessibilityLabel={`#${item.numero} ${item.nombre}, ${ETIQUETAS_ROL[item.rol]}${item.activa ? "" : ", inactivo"}`}
               >
                 <View style={[styles.numero, esLibero && styles.numeroLibero]}>
                   <Text style={[styles.numeroTexto, esLibero && styles.numeroTextoLibero]}>{item.numero}</Text>
@@ -55,7 +55,7 @@ export default function RosterScreen() {
                   <Text style={styles.nombre}>{item.nombre}</Text>
                   <Text style={styles.rol}>
                     {ETIQUETAS_ROL[item.rol]}
-                    {item.activa ? "" : " · Inactiva"}
+                    {item.activa ? "" : " · Inactivo"}
                   </Text>
                 </View>
                 {/* La líbero se distingue con una etiqueta de texto, no solo con el color del número */}
@@ -72,7 +72,7 @@ export default function RosterScreen() {
       )}
       <View style={styles.pie}>
         <Boton
-          titulo="Agregar jugadora"
+          titulo="Agregar jugador"
           icono="person-add-outline"
           onPress={() => router.push({ pathname: "/roster/[id]", params: { id: "nueva" } })}
         />

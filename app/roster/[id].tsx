@@ -25,7 +25,7 @@ export default function JugadoraScreen() {
     return cargando ? (
       <ActivityIndicator style={styles.cargando} color={colores.acento} />
     ) : (
-      <Text style={styles.vacio}>No se encontró la jugadora.</Text>
+      <Text style={styles.vacio}>No se encontró el jugador.</Text>
     );
   }
 
@@ -67,7 +67,7 @@ function FormularioJugadora({ inicial, jugadoras }: FormularioProps) {
       <Chips<Rol> opciones={ROLES.map((opcion) => ({ valor: opcion, texto: ETIQUETAS_ROL[opcion] }))} seleccion={rol} onCambiar={setRol} />
 
       <View style={styles.filaSwitch}>
-        <Text style={styles.textoSwitch}>Activa</Text>
+        <Text style={styles.textoSwitch}>Activo</Text>
         <Switch value={activa} onValueChange={setActiva} trackColor={{ true: colores.acento }} />
       </View>
 

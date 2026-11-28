@@ -11,7 +11,7 @@ export type ConteoErrores = Record<TipoError, number>;
 
 export interface EstadisticaJugadora {
   jugadoraId: string;
-  nombre: string; // de la plantilla del partido; "Jugadora" si no se conoce
+  nombre: string; // de la plantilla del partido; "Jugador" si no se conoce
   numero: number | null;
   puntos: number;
   tiposPunto: ConteoPuntos; // solo se llena en modo competencia
@@ -62,7 +62,7 @@ function erroresEnCero(): ConteoErrores {
 }
 
 function jugadoraEnCero(jugadoraId: string): EstadisticaJugadora {
-  return { jugadoraId, nombre: "Jugadora", numero: null, puntos: 0, tiposPunto: puntosEnCero(), errores: 0, tiposError: erroresEnCero() };
+  return { jugadoraId, nombre: "Jugador", numero: null, puntos: 0, tiposPunto: puntosEnCero(), errores: 0, tiposError: erroresEnCero() };
 }
 
 // Más puntos primero; en empate, por número de camiseta (las que no tienen número al final)

@@ -52,7 +52,7 @@ function validar(reglas: ReglasPartido, estado: EstadoPartido, evento: Evento): 
     if (!estado.esperandoAlineacion) return rechazo("Ya hay un set en curso.");
     const ids = evento.alineacion.filter((id) => id.length > 0);
     if (ids.length !== 6 || new Set(ids).size !== 6) {
-      return rechazo("La alineación necesita 6 jugadoras distintas.");
+      return rechazo("La alineación necesita 6 jugadores distintos.");
     }
     return OK;
   }
@@ -75,25 +75,25 @@ function validar(reglas: ReglasPartido, estado: EstadoPartido, evento: Evento): 
         return rechazo(`Ya se usaron las ${reglas.sustitucionesPorSet} sustituciones de este set.`);
       }
       if (!rotacion.includes(evento.saleId) || evento.saleId === estado.libero?.liberoId) {
-        return rechazo("La jugadora que sale no está en cancha.");
+        return rechazo("El jugador que sale no está en cancha.");
       }
       if (rotacion.includes(evento.entraId) || evento.entraId === estado.libero?.reemplazaId) {
-        return rechazo("La jugadora que entra ya está en cancha.");
+        return rechazo("El jugador que entra ya está en cancha.");
       }
       return OK;
 
     case "entraLibero": {
-      if (estado.libero) return rechazo("La líbero ya está en cancha.");
-      if (rotacion.includes(evento.liberoId)) return rechazo("Esa jugadora ya está en cancha.");
+      if (estado.libero) return rechazo("El líbero ya está en cancha.");
+      if (rotacion.includes(evento.liberoId)) return rechazo("Ese jugador ya está en cancha.");
       const posicion = rotacion.indexOf(evento.reemplazaId);
       // Solo puede reemplazar en la fila de atrás: posiciones 5 y 6, o la 1 si no le toca sacar a su equipo
       const atras = posicion === 4 || posicion === 5 || (posicion === 0 && estado.saque === "rival");
-      if (!atras) return rechazo("La líbero solo puede entrar por una jugadora de la fila de atrás.");
+      if (!atras) return rechazo("El líbero solo puede entrar por un jugador de la fila de atrás.");
       return OK;
     }
 
     case "saleLibero":
-      if (!estado.libero) return rechazo("La líbero no está en cancha.");
+      if (!estado.libero) return rechazo("El líbero no está en cancha.");
       return OK;
   }
 }

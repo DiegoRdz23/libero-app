@@ -10,9 +10,9 @@ export interface Jugadora {
 }
 
 export const ETIQUETAS_ROL: Record<Rol, string> = {
-  colocadora: "Colocadora",
-  opuesta: "Opuesta",
+  colocadora: "Colocador",
+  opuesta: "Opuesto",
   central: "Central",
-  receptora: "Receptora-atacante",
+  receptora: "Receptor-atacante",
   libero: "Líbero",
 };

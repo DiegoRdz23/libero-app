@@ -88,7 +88,7 @@ test("toma nombre y número de la plantilla del partido", () => {
   assert.equal(a.nombre, "Ana");
   assert.equal(a.numero, 7);
   // Sin datos en la plantilla se muestra un nombre genérico
-  assert.equal(b.nombre, "Jugadora");
+  assert.equal(b.nombre, "Jugador");
   assert.equal(b.numero, null);
 });
 
@@ -111,7 +111,7 @@ test("resume la temporada: resultados y máximas anotadoras", () => {
     r.anotadoras.map((j) => [j.jugadoraId, j.puntos, j.nombre]),
     [
       ["a", 25, "Ana"],
-      ["b", 25, "Jugadora"],
+      ["b", 25, "Jugador"],
     ],
   );
 });

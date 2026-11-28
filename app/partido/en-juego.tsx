@@ -59,7 +59,7 @@ function Juego() {
   const porId = new Map([...(partido.plantilla ?? []), ...jugadoras].map((j) => [j.id, j]));
   const etiqueta = (id: string) => {
     const j = porId.get(id);
-    return j ? `#${j.numero} ${j.nombre}` : "Jugadora";
+    return j ? `#${j.numero} ${j.nombre}` : "Jugador";
   };
 
   // Aviso que desaparece solo después de unos segundos, sin bloquear la captura
@@ -74,7 +74,7 @@ function Juego() {
   function atenderAvisos(nuevo: EstadoPartido, anterior: EstadoPartido) {
     if (nuevo.avisos.includes("cambioLado")) mostrarAviso("¡Cambio de lado!");
     if (nuevo.avisos.includes("liberoSaleAutomatico") && anterior.libero) {
-      mostrarAviso(`Sale la líbero y regresa ${etiqueta(anterior.libero.reemplazaId)}`);
+      mostrarAviso(`Sale el líbero y regresa ${etiqueta(anterior.libero.reemplazaId)}`);
     }
   }
 
@@ -129,7 +129,7 @@ function Juego() {
     hojaOpciones = { titulo: "¿Qué líbero entra?", opciones: liberos.map((j) => ({ clave: j.id, texto: `#${j.numero} ${j.nombre}` })) };
   } else if (hoja?.tipo === "reemplazaLibero") {
     hojaOpciones = {
-      titulo: "¿Por quién entra la líbero?",
+      titulo: "¿Por quién entra el líbero?",
       opciones: indicesAtras.map((i) => ({ clave: rotacion[i], texto: `${etiqueta(rotacion[i])} (posición ${i + 1})` })),
     };
   }
@@ -140,7 +140,7 @@ function Juego() {
       case "saleSustitucion":
         if (fuera.length === 0) {
           setHoja(null);
-          Alert.alert("Sin cambios disponibles", "No hay jugadoras activas en la banca.");
+          Alert.alert("Sin cambios disponibles", "No hay jugadores activos en la banca.");
           return;
         }
         setHoja({ tipo: "entraSustitucion", saleId: clave });
@@ -163,7 +163,7 @@ function Juego() {
     if (estado?.libero) {
       registrar({ tipo: "saleLibero" });
     } else if (liberos.length === 0) {
-      Alert.alert("Sin líbero", "No hay una líbero activa en el roster.");
+      Alert.alert("Sin líbero", "No hay un líbero activo en el roster.");
     } else if (liberos.length === 1) {
       setHoja({ tipo: "reemplazaLibero", liberoId: liberos[0].id });
     } else {
@@ -197,7 +197,7 @@ function Juego() {
         {/* Modo de captura del partido: se elige al crearlo y no cambia, así que se muestra para saber
             si al registrar un punto se pedirá también el tipo (competencia) o solo la jugadora (escuela) */}
         <InsigniaEstado
-          texto={partido.modo === "competencia" ? "Modo competencia: jugadora y tipo de punto" : "Modo escuela: solo jugadora"}
+          texto={partido.modo === "competencia" ? "Modo competencia: jugador y tipo de punto" : "Modo escuela: solo jugador"}
           tono="neutral"
           icono={partido.modo === "competencia" ? "stats-chart-outline" : "school-outline"}
         />

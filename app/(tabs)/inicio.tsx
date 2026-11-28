@@ -154,7 +154,7 @@ export default function InicioScreen() {
                   dia={etiquetaDia(new Date(proximo.fecha), ahora)}
                   hora={horaCorta(new Date(proximo.fecha))}
                   titulo={proximo.objetivo}
-                  detalle={`${duracionTotal(proximo)} min · ${activas.length} jugadoras`}
+                  detalle={`${duracionTotal(proximo)} min · ${activas.length} jugadores`}
                   accion="Ver"
                   onPress={() => router.push({ pathname: "/entrenamiento/[id]", params: { id: proximo.id } })}
                   ultima
@@ -215,12 +215,12 @@ export default function InicioScreen() {
           </View>
           {activas.length === 0 ? (
             <Tarjeta variante="vacio">
-              <Text style={styles.suave}>Agrega a tus jugadoras para armar alineaciones y llevar estadísticas.</Text>
-              <Boton titulo="Agregar jugadoras" variante="secundario" icono="person-add-outline" onPress={() => router.push("/roster")} />
+              <Text style={styles.suave}>Agrega a tus jugadores para armar alineaciones y llevar estadísticas.</Text>
+              <Boton titulo="Agregar jugadores" variante="secundario" icono="person-add-outline" onPress={() => router.push("/roster")} />
             </Tarjeta>
           ) : (
-            <Pressable onPress={() => router.push("/roster")} accessibilityRole="button" accessibilityLabel={`Roster: ${activas.length} jugadoras activas`}>
-              <Tarjeta etiqueta={`${activas.length} ${activas.length === 1 ? "jugadora activa" : "jugadoras activas"}`}>
+            <Pressable onPress={() => router.push("/roster")} accessibilityRole="button" accessibilityLabel={`Roster: ${activas.length} jugadores activos`}>
+              <Tarjeta etiqueta={`${activas.length} ${activas.length === 1 ? "jugador activo" : "jugadores activos"}`}>
                 <View style={styles.circulos}>
                   {visibles.map((j) => (
                     <View key={j.id} style={[styles.circulo, j.rol === "libero" && styles.circuloLibero]}>

@@ -38,7 +38,7 @@ test("valida nombre, número y repetidos entre activas", () => {
   assert.equal(validarJugadora({ ...base, numero: 0 }, guardado), "El número debe ir del 1 al 99");
   assert.equal(validarJugadora({ ...base, numero: 100 }, guardado), "El número debe ir del 1 al 99");
   assert.equal(validarJugadora({ ...base, numero: 2.5 }, guardado), "El número debe ir del 1 al 99");
-  assert.equal(validarJugadora({ ...base, numero: 7 }, guardado), "Ya hay una jugadora activa con el número 7");
+  assert.equal(validarJugadora({ ...base, numero: 7 }, guardado), "Ya hay un jugador activo con el número 7");
   // Al editar a la propia jugadora "b" no se cuenta como repetida
   assert.equal(validarJugadora({ ...base, numero: 7 }, guardado, "b"), null);
   // Una inactiva puede repetir número
@@ -56,11 +56,11 @@ test("agrupa el roster por rol y deja a las inactivas al final", () => {
   assert.deepEqual(
     agruparPorRol(roster).map((g) => [g.titulo, g.data.map((j) => j.id)]),
     [
-      ["Colocadoras", ["a"]],
+      ["Colocadores", ["a"]],
       ["Centrales", ["c"]],
-      ["Receptoras-atacantes", ["e"]],
+      ["Receptores-atacantes", ["e"]],
       ["Líberos", ["b"]],
-      ["Inactivas", ["d"]],
+      ["Inactivos", ["d"]],
     ],
   );
   // Sin jugadoras no hay grupos
