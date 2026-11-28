@@ -1,11 +1,14 @@
 // Detalle de un partido guardado (sección 5.3 del diseño): marcador de cada set, quién anotó,
-// errores propios por jugadora y cómo anotó el rival. En modo competencia muestra el desglose por tipo.
+// errores propios por jugador, cómo anotó el rival y la gráfica de ventaja de cada set.
+// En modo competencia muestra el desglose por tipo.
 import { FilaDato } from "@/components/FilaDato";
+import { GraficaVentaja, LeyendaVentaja } from "@/components/GraficaVentaja";
 import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
 import { useSesion } from "@/context/SesionContext";
 import { estadisticasPartido } from "@/estadisticas/calculos";
 import { ETIQUETAS_ERROR, ETIQUETAS_PUNTO, desglose } from "@/estadisticas/formato";
+import { ventajaPorSet } from "@/estadisticas/ventaja";
 import { useEtiquetaJugadora } from "@/hooks/useEtiquetaJugadora";
 import { usePartidos } from "@/hooks/usePartidos";
 import { Stack, useLocalSearchParams } from "expo-router";
@@ -34,6 +37,9 @@ export default function DetallePartidoScreen() {
   const anotadoras = estadisticas.jugadoras.filter((j) => j.puntos > 0);
   const conErrores = estadisticas.jugadoras.filter((j) => j.errores > 0).sort((a, b) => b.errores - a.errores);
   const { nuestros, rival } = estadisticas;
+  const nombreEquipo = entrenador?.nombreEquipo ?? "Nuestro equipo";
+  // Solo los sets terminados que tienen marcador (los partidos capturados de hoja no tienen gráfica)
+  const ventajas = ventajaPorSet(partido).filter((_, i) => i < estadisticas.marcadores.length);
 
   return (
     <ScrollView contentContainerStyle={styles.contenido}>
@@ -62,6 +68,23 @@ export default function DetallePartidoScreen() {
           />
         ))}
       </Tarjeta>
+
+      {/* Cómo cambió la ventaja punto a punto en cada set */}
+      {ventajas.length > 0 && (
+        <Tarjeta etiqueta="Ventaja por set">
+          <LeyendaVentaja nombreEquipo={nombreEquipo} rival={partido.rival} />
+          {ventajas.map((ventaja, i) => (
+            <GraficaVentaja
+              key={i}
+              numeroSet={i + 1}
+              ventaja={ventaja}
+              marcador={estadisticas.marcadores[i]}
+              nombreEquipo={nombreEquipo}
+              rival={partido.rival}
+            />
+          ))}
+        </Tarjeta>
+      )}
 
       <Tarjeta etiqueta={`Puntos de ${entrenador?.nombreEquipo ?? "nuestro equipo"} (${nuestros.total})`}>
         {anotadoras.map((j) => (
