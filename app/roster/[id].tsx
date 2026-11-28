@@ -6,11 +6,11 @@ import { colores } from "@/constants/colores";
 import { useSesion } from "@/context/SesionContext";
 import { useJugadoras } from "@/hooks/useJugadoras";
 import { validarJugadora } from "@/roster/roster";
-import { guardarJugadora } from "@/services/jugadoras";
+import { eliminarJugadora, guardarJugadora } from "@/services/jugadoras";
 import { ETIQUETAS_ROL, Jugadora, Rol } from "@/types/jugadora";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 
 const ROLES = Object.keys(ETIQUETAS_ROL) as Rol[];
 
@@ -57,6 +57,24 @@ function FormularioJugadora({ inicial, jugadoras }: FormularioProps) {
     router.back();
   }
 
+  // Pide confirmación antes de borrar: no se puede deshacer
+  function confirmarEliminacion() {
+    if (!entrenador || !inicial) return;
+    const { uid } = entrenador;
+    const { id, nombre: nombreActual } = inicial;
+    Alert.alert("Eliminar jugador", `¿Eliminar a ${nombreActual}? Sus estadísticas en partidos pasados se conservan.`, [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Eliminar",
+        style: "destructive",
+        onPress: () => {
+          eliminarJugadora(uid, id);
+          router.back();
+        },
+      },
+    ]);
+  }
+
   return (
     // automaticallyAdjustKeyboardInsets (iOS): deja espacio para el teclado y lleva la vista al campo que se edita
     <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
@@ -73,6 +91,8 @@ function FormularioJugadora({ inicial, jugadoras }: FormularioProps) {
 
       {error && <Text style={styles.error}>{error}</Text>}
       <Boton titulo="Guardar" onPress={guardar} />
+      {/* Solo al editar un jugador que ya existe */}
+      {inicial && <Boton titulo="Eliminar jugador" variante="peligro" icono="trash-outline" onPress={confirmarEliminacion} />}
     </ScrollView>
   );
 }

@@ -1,7 +1,7 @@
 // Lectura y guardado del roster en Firestore.
 import { db } from "@/config/firebase";
 import { Jugadora } from "@/types/jugadora";
-import { collection, doc, onSnapshot, orderBy, query, setDoc } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, orderBy, query, setDoc } from "firebase/firestore";
 
 function coleccionJugadoras(uid: string) {
   return collection(db, "entrenadores", uid, "jugadoras");
@@ -36,4 +36,10 @@ export async function guardarJugadora(uid: string, jugadora: Omit<Jugadora, "id"
   const referencia = doc(coleccionJugadoras(uid));
   setDoc(referencia, jugadora).catch(() => undefined);
   return referencia.id;
+}
+
+// Borra un jugador del roster. Los partidos pasados no cambian porque guardan su propia copia
+// de la plantilla. Tampoco se espera al servidor, para que funcione sin conexión.
+export function eliminarJugadora(uid: string, id: string): void {
+  deleteDoc(doc(coleccionJugadoras(uid), id)).catch(() => undefined);
 }
