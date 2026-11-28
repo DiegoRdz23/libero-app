@@ -6,7 +6,7 @@ import { test } from "node:test";
 import type { Entrenamiento } from "../entrenamientos/tipos.ts";
 import { PRESETS } from "../marcador/presets.ts";
 import type { PartidoGuardado } from "../marcador/tipos.ts";
-import { actividadReciente, estadoSincronizacion, primerNombre, saludo } from "./logica.ts";
+import { actividadReciente, estadoSincronizacion, primerNombre, saludo, validarNombreEquipo } from "./logica.ts";
 
 function partido(id: string, fecha: string, ganado: boolean, pendiente = false): PartidoGuardado {
   return {
@@ -74,4 +74,12 @@ test("describe el estado de sincronización con texto, no solo con color", () =>
   assert.deepEqual(estadoSincronizacion(0, false, true), { tipo: "sinConexion", texto: "Sin conexión" });
   // Mientras no pasa el tiempo de espera, todavía se está conectando
   assert.deepEqual(estadoSincronizacion(0, false, false), { tipo: "conectando", texto: "Conectando…" });
+});
+
+test("validarNombreEquipo rechaza nombres vacíos o demasiado largos", () => {
+  assert.equal(validarNombreEquipo(""), "Escribe el nombre del equipo.");
+  assert.equal(validarNombreEquipo("   "), "Escribe el nombre del equipo.");
+  assert.equal(validarNombreEquipo("a".repeat(41)), "El nombre puede tener máximo 40 caracteres.");
+  assert.equal(validarNombreEquipo("a".repeat(40)), null);
+  assert.equal(validarNombreEquipo("  Mecánica  "), null);
 });

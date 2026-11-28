@@ -1,6 +1,7 @@
 // Contexto de sesión: sabe qué entrenador inició sesión y expone iniciar sesión, crear cuenta y salir.
 import { auth } from "@/config/firebase";
 import {
+  cambiarNombreEquipo as cambiarNombreEquipoServicio,
   cerrarSesion as cerrarSesionServicio,
   crearCuenta as crearCuentaServicio,
   DatosCuenta,
@@ -25,6 +26,7 @@ interface SesionContextValue {
   crearCuenta: (datos: DatosCuenta) => Promise<boolean>;
   cerrarSesion: () => Promise<void>;
   cambiarTemporadaActiva: (temporadaId: string) => Promise<void>;
+  cambiarNombreEquipo: (nombreEquipo: string) => Promise<void>;
 }
 
 const SesionContext = createContext<SesionContextValue | null>(null);
@@ -138,6 +140,15 @@ export function SesionProvider({ children }: { children: ReactNode }) {
         if (!entrenador) return;
         const actualizado = { ...entrenador, temporadaActivaId: temporadaId };
         activarTemporada(entrenador.uid, temporadaId);
+        setEntrenador(actualizado);
+        await AsyncStorage.setItem(CLAVE_PERFIL, JSON.stringify(actualizado));
+      },
+
+      // Cambia el nombre del equipo con el mismo patrón: Firestore, copia en el teléfono y memoria
+      async cambiarNombreEquipo(nombreEquipo) {
+        if (!entrenador) return;
+        const actualizado = { ...entrenador, nombreEquipo };
+        cambiarNombreEquipoServicio(entrenador.uid, nombreEquipo);
         setEntrenador(actualizado);
         await AsyncStorage.setItem(CLAVE_PERFIL, JSON.stringify(actualizado));
       },

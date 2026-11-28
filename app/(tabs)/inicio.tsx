@@ -7,6 +7,7 @@ import { FilaAgenda } from "@/components/FilaAgenda";
 import { InsigniaEstado, TonoEstado } from "@/components/InsigniaEstado";
 import { Marca } from "@/components/Marca";
 import { Metricas } from "@/components/Metricas";
+import { NombreEquipoEditable } from "@/components/NombreEquipoEditable";
 import { Tarjeta } from "@/components/Tarjeta";
 import { colores } from "@/constants/colores";
 import { espacio, texto } from "@/constants/diseno";
@@ -50,7 +51,7 @@ const ICONO_ACTIVIDAD: Record<TipoActividad, { icono: keyof typeof Ionicons.glyp
 };
 
 export default function InicioScreen() {
-  const { entrenador, cerrarSesion } = useSesion();
+  const { entrenador, cerrarSesion, cambiarNombreEquipo } = useSesion();
   const { jugadoras } = useJugadoras();
   const { partido: enCurso } = usePartido();
   const { partidos, enLinea } = usePartidos();
@@ -103,7 +104,7 @@ export default function InicioScreen() {
             {saludo(ahora)}
             {entrenador?.nombre ? `, ${primerNombre(entrenador.nombre)}` : ""}
           </Text>
-          <Text style={styles.equipo}>{entrenador?.nombreEquipo}</Text>
+          <NombreEquipoEditable nombre={entrenador?.nombreEquipo ?? ""} onGuardar={cambiarNombreEquipo} />
         </View>
 
         {/* 2. Resumen de la temporada y acción principal */}
@@ -255,7 +256,6 @@ const styles = StyleSheet.create({
   // Encabezado
   filaMarca: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: espacio.md },
   saludo: { fontSize: 15, fontWeight: "500", color: colores.textoSuave },
-  equipo: { ...texto.tituloPantalla, color: colores.texto, marginTop: -espacio.sm },
   // Bloques
   tituloBloque: { ...texto.tituloBloque, color: colores.texto },
   filaTitulo: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },

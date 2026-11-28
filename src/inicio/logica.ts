@@ -16,6 +16,17 @@ export function primerNombre(nombre: string): string {
   return nombre.trim().split(/\s+/)[0] ?? "";
 }
 
+// Largo máximo del nombre del equipo, para que quepa en el encabezado de Inicio
+export const MAXIMO_NOMBRE_EQUIPO = 40;
+
+// Revisa el nombre del equipo antes de guardarlo. Regresa el mensaje de error o null si es válido.
+export function validarNombreEquipo(nombre: string): string | null {
+  const limpio = nombre.trim();
+  if (limpio.length === 0) return "Escribe el nombre del equipo.";
+  if (limpio.length > MAXIMO_NOMBRE_EQUIPO) return `El nombre puede tener máximo ${MAXIMO_NOMBRE_EQUIPO} caracteres.`;
+  return null;
+}
+
 export type TipoActividad = "victoria" | "derrota" | "pendiente" | "entrenamiento";
 
 export interface Actividad {

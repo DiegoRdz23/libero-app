@@ -8,7 +8,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { collection, doc, getDoc, serverTimestamp, writeBatch } from "firebase/firestore";
+import { collection, doc, getDoc, serverTimestamp, updateDoc, writeBatch } from "firebase/firestore";
 
 export interface DatosCuenta {
   nombre: string;
@@ -64,6 +64,12 @@ export async function crearCuenta(datos: DatosCuenta): Promise<void> {
   });
 
   await lote.commit();
+}
+
+// Cambia el nombre del equipo en el perfil. No se espera al servidor para que funcione sin señal:
+// Firestore lo sube cuando vuelve la conexión.
+export function cambiarNombreEquipo(uid: string, nombreEquipo: string): void {
+  updateDoc(doc(db, "entrenadores", uid), { nombreEquipo }).catch(() => undefined);
 }
 
 export async function cerrarSesion(): Promise<void> {

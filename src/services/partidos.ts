@@ -3,7 +3,7 @@ import { db } from "@/config/firebase";
 import { resumirPartido } from "@/marcador/logica";
 import { Partido, PartidoGuardado } from "@/marcador/tipos";
 import { almacenDe } from "@/services/almacenLocal";
-import { collection, doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 
 export type { PartidoGuardado };
 
@@ -92,4 +92,11 @@ export function sincronizarPendientes(uid: string): Promise<void> {
   })();
   sincronizando.set(uid, promesa);
   return promesa;
+}
+
+// Borra un partido terminado: de Firestore y, si todavía no se subía, de los pendientes del teléfono.
+// No se espera al servidor para que funcione sin conexión.
+export async function eliminarPartido(uid: string, id: string): Promise<void> {
+  deleteDoc(doc(coleccionPartidos(uid), id)).catch(() => undefined);
+  await almacenDe(uid).quitarPendiente(id);
 }
