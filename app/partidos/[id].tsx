@@ -1,6 +1,7 @@
 // Detalle de un partido guardado (sección 5.3 del diseño): marcador de cada set, quién anotó,
 // errores propios por jugador, cómo anotó el rival y la gráfica de ventaja de cada set.
 // En modo competencia muestra el desglose por tipo.
+import { Boton } from "@/components/Boton";
 import { FilaDato } from "@/components/FilaDato";
 import { GraficaVentaja, LeyendaVentaja } from "@/components/GraficaVentaja";
 import { Tarjeta } from "@/components/Tarjeta";
@@ -11,8 +12,9 @@ import { ETIQUETAS_ERROR, ETIQUETAS_PUNTO, desglose } from "@/estadisticas/forma
 import { ventajaPorSet } from "@/estadisticas/ventaja";
 import { useEtiquetaJugadora } from "@/hooks/useEtiquetaJugadora";
 import { usePartidos } from "@/hooks/usePartidos";
-import { Stack, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { eliminarPartido } from "@/services/partidos";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 
 const formatoFecha = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
@@ -40,6 +42,28 @@ export default function DetallePartidoScreen() {
   const nombreEquipo = entrenador?.nombreEquipo ?? "Nuestro equipo";
   // Solo los sets terminados que tienen marcador (los partidos capturados de hoja no tienen gráfica)
   const ventajas = ventajaPorSet(partido).filter((_, i) => i < estadisticas.marcadores.length);
+
+  // Pide confirmación antes de borrar: el partido sale también de las estadísticas y no se puede deshacer
+  function confirmarEliminacion() {
+    if (!entrenador || !partido) return;
+    const { uid } = entrenador;
+    const { id: partidoId, rival: nombreRival } = partido;
+    Alert.alert(
+      "Eliminar partido",
+      `¿Eliminar el partido contra ${nombreRival}? También se quitará de las estadísticas de la temporada.`,
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Eliminar",
+          style: "destructive",
+          onPress: async () => {
+            await eliminarPartido(uid, partidoId);
+            router.back();
+          },
+        },
+      ],
+    );
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.contenido}>
@@ -129,6 +153,8 @@ export default function DetallePartidoScreen() {
           />
         ))}
       </Tarjeta>
+
+      <Boton titulo="Eliminar partido" variante="peligro" icono="trash-outline" onPress={confirmarEliminacion} />
     </ScrollView>
   );
 }
