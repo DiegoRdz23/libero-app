@@ -47,6 +47,14 @@ function mediodia(fecha: Date): Date {
   return copia;
 }
 
+// Último momento de hoy: límite del selector, para no capturar partidos futuros.
+// (Si fuera "ahora", antes del mediodía la fecha inicial quedaría fuera del límite.)
+function finDeHoy(): Date {
+  const hoy = new Date();
+  hoy.setHours(23, 59, 59, 999);
+  return hoy;
+}
+
 export default function CapturarPartidoScreen() {
   const { entrenador } = useSesion();
   const { jugadoras } = useJugadoras();
@@ -144,7 +152,7 @@ export default function CapturarPartidoScreen() {
             value={fecha}
             mode="date"
             display="compact"
-            maximumDate={new Date()}
+            maximumDate={finDeHoy()}
             onChange={(_, v) => v && setFecha(mediodia(v))}
             style={styles.selectorIos}
           />
@@ -159,7 +167,7 @@ export default function CapturarPartidoScreen() {
             <Text style={styles.textoFecha}>{formatoFecha.format(fecha)}</Text>
           </Pressable>
         )}
-        {mostrarSelector && <DateTimePicker value={fecha} mode="date" maximumDate={new Date()} onChange={alElegirFecha} />}
+        {mostrarSelector && <DateTimePicker value={fecha} mode="date" maximumDate={finDeHoy()} onChange={alElegirFecha} />}
 
         <Campo etiqueta="Rival" value={rival} onChangeText={setRival} placeholder="Nombre del equipo rival" />
         {/* Rivales anteriores, para no escribirlos dos veces */}
