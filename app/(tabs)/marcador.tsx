@@ -191,6 +191,13 @@ export default function MarcadorScreen() {
 
           {error && <Text style={styles.error}>{error}</Text>}
           <Boton titulo="Empezar partido" icono="play" onPress={empezar} />
+          {/* Para partidos que ya se jugaron y solo se tienen en la hoja de anotación */}
+          <Boton
+            titulo="Capturar partido ya jugado"
+            variante="secundario"
+            icono="document-text-outline"
+            onPress={() => router.push("/partidos/capturar")}
+          />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
