@@ -88,7 +88,7 @@ function Formulario({ entrenamiento, jugadoras }: { entrenamiento: Entrenamiento
       </View>
 
       <Tarjeta etiqueta={`Asistencia (${presentes.size}/${convocadas.length})`}>
-        {convocadas.length === 0 && <Text style={styles.suave}>No hay jugadoras activas en el roster.</Text>}
+        {convocadas.length === 0 && <Text style={styles.suave}>No hay jugadores activos en el roster.</Text>}
         {convocadas.map((j) => (
           <View key={j.id} style={styles.filaAsistencia}>
             <Text style={styles.nombre}>{etiquetaJugadora(j)}</Text>

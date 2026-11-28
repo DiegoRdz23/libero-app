@@ -5,7 +5,7 @@ export default function RosterLayout() {
   return (
     <Stack screenOptions={opcionesPila}>
       <Stack.Screen name="index" options={{ title: "Roster" }} />
-      <Stack.Screen name="[id]" options={{ title: "Jugadora" }} />
+      <Stack.Screen name="[id]" options={{ title: "Jugador" }} />
     </Stack>
   );
 }

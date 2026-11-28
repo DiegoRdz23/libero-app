@@ -65,13 +65,13 @@ function FormularioAlineacion() {
       {candidatas.length < 6 ? (
         <>
           <Text style={styles.aviso}>
-            Necesitas al menos 6 jugadoras activas (sin contar a la líbero) para armar la alineación. Ahora tienes {candidatas.length}.
+            Necesitas al menos 6 jugadores activos (sin contar al líbero) para armar la alineación. Ahora tienes {candidatas.length}.
           </Text>
           <Boton titulo="Ir al roster" onPress={() => router.push("/roster")} />
         </>
       ) : (
         <>
-          <Text style={styles.ayuda}>Toca cada posición para elegir a la jugadora. La posición 1 es la que saca.</Text>
+          <Text style={styles.ayuda}>Toca cada posición para elegir al jugador. La posición 1 es la que saca.</Text>
           <SelectorAlineacion posiciones={validas} candidatas={candidatas} onCambiar={setPosiciones} />
 
           <Text style={styles.etiqueta}>

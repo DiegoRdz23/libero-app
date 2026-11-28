@@ -12,7 +12,7 @@ export function validarJugadora(jugadora: Omit<Jugadora, "id">, otras: Jugadora[
   const repetida = otras.some(
     (otra) => otra.id !== id && otra.activa && jugadora.activa && otra.numero === jugadora.numero,
   );
-  if (repetida) return `Ya hay una jugadora activa con el número ${jugadora.numero}`;
+  if (repetida) return `Ya hay un jugador activo con el número ${jugadora.numero}`;
   return null;
 }
 
@@ -29,10 +29,10 @@ export function combinarRoster(guardado: Jugadora[], recibido: Jugadora[], desde
 
 // Nombre de cada grupo del roster, en el orden en que se muestran
 const GRUPOS_ROL: { rol: Rol; titulo: string }[] = [
-  { rol: "colocadora", titulo: "Colocadoras" },
-  { rol: "opuesta", titulo: "Opuestas" },
+  { rol: "colocadora", titulo: "Colocadores" },
+  { rol: "opuesta", titulo: "Opuestos" },
   { rol: "central", titulo: "Centrales" },
-  { rol: "receptora", titulo: "Receptoras-atacantes" },
+  { rol: "receptora", titulo: "Receptores-atacantes" },
   { rol: "libero", titulo: "Líberos" },
 ];
 
@@ -41,6 +41,6 @@ const GRUPOS_ROL: { rol: Rol; titulo: string }[] = [
 export function agruparPorRol(jugadoras: Jugadora[]): { titulo: string; data: Jugadora[] }[] {
   const activas = jugadoras.filter((j) => j.activa);
   const grupos = GRUPOS_ROL.map(({ rol, titulo }) => ({ titulo, data: activas.filter((j) => j.rol === rol) }));
-  grupos.push({ titulo: "Inactivas", data: jugadoras.filter((j) => !j.activa) });
+  grupos.push({ titulo: "Inactivos", data: jugadoras.filter((j) => !j.activa) });
   return grupos.filter((g) => g.data.length > 0);
 }

@@ -10,7 +10,7 @@ Proyecto académico de Ingeniería en Tecnologías de Software (FIME, UANL).
 |---|---|
 | **Inicio** | Partido en curso, próximo entrenamiento, últimos 5 partidos y roster |
 | **Marcador** | Partido nuevo con presets de reglas (Oficial FIVB, FIVB 2026 en prueba, Escolar o personalizado), modos escuela y competencia, alineación por set, captura de cada punto en máximo 3 toques, saque y rotación automáticos, tiempos, sustituciones, líbero y deshacer |
-| **Estadísticas** | Resumen de la temporada, máximas anotadoras, detalle de cada partido (marcador por set, puntos y errores por jugadora, puntos del rival), apartado de rivales y gestión de temporadas |
+| **Estadísticas** | Resumen de la temporada, máximos anotadores, detalle de cada partido (marcador por set, puntos y errores por jugador, puntos del rival), apartado de rivales y gestión de temporadas |
 | **Entrenamientos** | Planear sesiones (calentamiento, parte principal y vuelta a la calma) con una biblioteca de 18 ejercicios, duplicarlas y registrar después asistencia, calificación y notas |
 
 **Sin conexión:** el partido en curso se guarda en el teléfono después de cada punto, y el roster, los partidos y los entrenamientos tienen una copia local para usarse en gimnasios sin señal. Los partidos terminados se suben a Firebase cuando vuelve la conexión.

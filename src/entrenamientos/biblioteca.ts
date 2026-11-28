@@ -51,7 +51,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "todos",
     objetivo: "Activar el cuerpo y afinar el control de balón encadenando pase, colocación y remate.",
     descripcion:
-      "En parejas, a 4–5 m de distancia. La jugadora A da pase de antebrazos a B; B coloca con dedos hacia arriba y A remata controlado hacia B, que defiende y reinicia. Cambiar de papeles cada 10 contactos sin que caiga el balón.",
+      "En parejas, a 4–5 m de distancia. El jugador A da pase de antebrazos a B; B coloca con dedos hacia arriba y A remata controlado hacia B, que defiende y reinicia. Cambiar de papeles cada 10 contactos sin que caiga el balón.",
     material: "1 balón por pareja.",
     minutosSugeridos: 8,
   },
@@ -62,8 +62,8 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "principiante",
     objetivo: "Familiarizarse con el contacto del balón con antebrazos y dedos.",
     descripcion:
-      "Cada jugadora controla el balón sobre sí misma alternando un toque de antebrazos y uno de dedos. Variantes: sentarse y levantarse sin perder el balón, desplazarse por la cancha o subir la altura del toque.",
-    material: "1 balón por jugadora.",
+      "Cada jugador controla el balón sobre sí mismo alternando un toque de antebrazos y uno de dedos. Variantes: sentarse y levantarse sin perder el balón, desplazarse por la cancha o subir la altura del toque.",
+    material: "1 balón por jugador.",
     minutosSugeridos: 5,
   },
 
@@ -75,8 +75,8 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "todos",
     objetivo: "Mejorar la precisión del saque hacia las zonas 1, 5 y 6.",
     descripcion:
-      "Se colocan aros o conos en las zonas 1, 5 y 6 del lado contrario. Cada jugadora saca una serie de 10 a la zona que indique quien entrena y cuenta sus aciertos. Rotar de zona en cada serie.",
-    material: "Balones suficientes (ideal 1 por jugadora), 3 aros o 6 conos.",
+      "Se colocan aros o conos en las zonas 1, 5 y 6 del lado contrario. Cada jugador saca una serie de 10 a la zona que indique quien entrena y cuenta sus aciertos. Rotar de zona en cada serie.",
+    material: "Balones suficientes (ideal 1 por jugador), 3 aros o 6 conos.",
     minutosSugeridos: 10,
   },
   {
@@ -97,9 +97,9 @@ export const BIBLIOTECA: Ejercicio[] = [
     nombre: "Recepción en tríos",
     fundamento: "recepcion",
     nivel: "todos",
-    objetivo: "Recibir el saque con precisión hacia la zona de la colocadora.",
+    objetivo: "Recibir el saque con precisión hacia la zona del colocador.",
     descripcion:
-      "En tríos: una jugadora saca, otra recibe y la tercera, en zona 2–3, hace de colocadora objetivo y atrapa el balón. Se cuentan las recepciones que llegan a la colocadora sin que se desplace más de un paso. Rotar cada 8 saques.",
+      "En tríos: un jugador saca, otro recibe y el tercero, en zona 2–3, hace de colocador objetivo y atrapa el balón. Se cuentan las recepciones que llegan al colocador sin que se desplace más de un paso. Rotar cada 8 saques.",
     material: "2–3 balones por trío.",
     minutosSugeridos: 12,
   },
@@ -110,7 +110,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "intermedio",
     objetivo: "Organizar la recepción en equipo, con comunicación y reparto de zonas.",
     descripcion:
-      "Cinco (en W) o tres (en línea) receptoras contra saque real. Antes de cada saque se dice en voz alta quién cubre cada zona; la jugadora que toma el balón grita \"¡mía!\". Se anotan las recepciones buenas sobre el total para comparar entre sesiones.",
+      "Cinco (en W) o tres (en línea) receptores contra saque real. Antes de cada saque se dice en voz alta quién cubre cada zona; el jugador que toma el balón grita \"¡mío!\". Se anotan las recepciones buenas sobre el total para comparar entre sesiones.",
     material: "Balones suficientes, cancha completa.",
     minutosSugeridos: 15,
   },
@@ -123,8 +123,8 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "todos",
     objetivo: "Colocar con precisión y altura a zona 4, zona 2 y al centro.",
     descripcion:
-      "Quien entrena lanza el balón a la colocadora, que coloca a la zona indicada, donde una compañera atrapa el balón o un aro marca el objetivo. Alternar zonas sin aviso previo para trabajar la orientación del cuerpo.",
-    material: "Balones, 3 aros o compañeras como objetivo.",
+      "Quien entrena lanza el balón al colocador, que coloca a la zona indicada, donde un compañero atrapa el balón o un aro marca el objetivo. Alternar zonas sin aviso previo para trabajar la orientación del cuerpo.",
+    material: "Balones, 3 aros o compañeros como objetivo.",
     minutosSugeridos: 12,
   },
   {
@@ -134,7 +134,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "avanzado",
     objetivo: "Resolver el juego fuera de sistema cuando la recepción no llega a la zona ideal.",
     descripcion:
-      "Quien entrena lanza balones desde distintas zonas y a distintas alturas, lejos de la red. La colocadora se desplaza, se orienta y coloca a zona 4 con altura suficiente para que la atacante pueda rematar.",
+      "Quien entrena lanza balones desde distintas zonas y a distintas alturas, lejos de la red. El colocador se desplaza, se orienta y coloca a zona 4 con altura suficiente para que el atacante pueda rematar.",
     material: "Balones suficientes.",
     minutosSugeridos: 12,
   },
@@ -147,7 +147,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "todos",
     objetivo: "Mecanizar la carrera de impulso, el salto y el golpe de remate.",
     descripcion:
-      "Las atacantes hacen fila en zona 4. Quien entrena (o la colocadora) coloca y cada jugadora remata y regresa a la fila. Empezar con carrera de 2 pasos y pasar a 3 o 4 pasos; marcar zonas del lado contrario para dirigir el remate.",
+      "Los atacantes hacen fila en zona 4. Quien entrena (o el colocador) coloca y cada jugador remata y regresa a la fila. Empezar con carrera de 2 pasos y pasar a 3 o 4 pasos; marcar zonas del lado contrario para dirigir el remate.",
     material: "Balones suficientes, red a la altura reglamentaria.",
     minutosSugeridos: 15,
   },
@@ -158,7 +158,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "intermedio",
     objetivo: "Leer el bloqueo y elegir entre rematar fuerte, buscar la línea o fintar.",
     descripcion:
-      "Igual que la fila de ataque, pero con una bloqueadora del otro lado; después, con dos. La atacante debe evitar el bloqueo: rematar por la línea o la diagonal, usar el bloqueo (block-out) o fintar al hueco.",
+      "Igual que la fila de ataque, pero con un bloqueador del otro lado; después, con dos. El atacante debe evitar el bloqueo: rematar por la línea o la diagonal, usar el bloqueo (block-out) o fintar al hueco.",
     material: "Balones, red reglamentaria.",
     minutosSugeridos: 15,
   },
@@ -171,19 +171,19 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "todos",
     objetivo: "Dominar el desplazamiento lateral y la posición de manos en el bloqueo.",
     descripcion:
-      "Las jugadoras se desplazan a lo largo de la red con pasos laterales o cruzados y saltan a bloquear en zona 4, 3 y 2, con las manos firmes y pasando por encima de la red sin tocarla. Repetir en ambos sentidos.",
+      "Los jugadores se desplazan a lo largo de la red con pasos laterales o cruzados y saltan a bloquear en zona 4, 3 y 2, con las manos firmes y pasando por encima de la red sin tocarla. Repetir en ambos sentidos.",
     material: "Red reglamentaria; opcional, un balón sostenido por quien entrena del otro lado.",
     minutosSugeridos: 8,
   },
   {
     id: "bloqueo-lectura",
-    nombre: "Lectura de la colocadora",
+    nombre: "Lectura del colocador",
     fundamento: "bloqueo",
     nivel: "avanzado",
-    objetivo: "Anticipar a dónde colocará la colocadora rival y llegar a tiempo al bloqueo.",
+    objetivo: "Anticipar a dónde colocará el colocador rival y llegar a tiempo al bloqueo.",
     descripcion:
-      "Del otro lado, una colocadora elige entre zona 4, zona 2 o el central. Las bloqueadoras observan su cuerpo y el balón, se desplazan a la opción elegida y forman el bloqueo. Se cuentan los bloqueos que llegan a tiempo.",
-    material: "Balones, red reglamentaria, colocadora y atacantes del otro lado.",
+      "Del otro lado, un colocador elige entre zona 4, zona 2 o el central. Los bloqueadores observan su cuerpo y el balón, se desplazan a la opción elegida y forman el bloqueo. Se cuentan los bloqueos que llegan a tiempo.",
+    material: "Balones, red reglamentaria, colocador y atacantes del otro lado.",
     minutosSugeridos: 15,
   },
 
@@ -195,7 +195,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "todos",
     objetivo: "Mejorar la postura baja y la reacción ante balones atacados.",
     descripcion:
-      "Quien entrena, de pie sobre una plataforma o banco del otro lado de la red, remata a las defensoras en zonas 1, 6 y 5. El balón defendido debe subir alto hacia la zona 3 para que pueda colocarse.",
+      "Quien entrena, de pie sobre una plataforma o banco del otro lado de la red, remata a los defensores en zonas 1, 6 y 5. El balón defendido debe subir alto hacia la zona 3 para que pueda colocarse.",
     material: "Balones, plataforma o banco estable.",
     minutosSugeridos: 12,
   },
@@ -206,7 +206,7 @@ export const BIBLIOTECA: Ejercicio[] = [
     nivel: "intermedio",
     objetivo: "Encadenar defensa, colocación y ataque (transición o fase K2).",
     descripcion:
-      "Quien entrena ataca; el equipo defiende, la colocadora organiza y se contraataca por zona 4 o zona 2. Se gana un punto por cada contraataque que termina en el campo rival.",
+      "Quien entrena ataca; el equipo defiende, el colocador organiza y se contraataca por zona 4 o zona 2. Se gana un punto por cada contraataque que termina en el campo rival.",
     material: "Balones, cancha completa.",
     minutosSugeridos: 15,
   },
@@ -217,9 +217,9 @@ export const BIBLIOTECA: Ejercicio[] = [
     nombre: "3 vs 3 o 4 vs 4 en cancha reducida",
     fundamento: "juego",
     nivel: "todos",
-    objetivo: "Dar más contactos por jugadora en situación de juego real.",
+    objetivo: "Dar más contactos por jugador en situación de juego real.",
     descripcion:
-      "Partidos cortos (a 15 puntos) en media cancha o cancha reducida, con 3 o 4 jugadoras por equipo. Rotan en cada saque ganado. Se puede exigir los tres toques antes de pasar el balón.",
+      "Partidos cortos (a 15 puntos) en media cancha o cancha reducida, con 3 o 4 jugadores por equipo. Rotan en cada saque ganado. Se puede exigir los tres toques antes de pasar el balón.",
     material: "Balones, conos para reducir la cancha.",
     minutosSugeridos: 20,
   },

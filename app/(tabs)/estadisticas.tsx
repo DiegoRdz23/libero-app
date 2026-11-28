@@ -75,9 +75,9 @@ export default function EstadisticasScreen() {
               </Text>
             </Tarjeta>
 
-            <Tarjeta etiqueta="Máximas anotadoras">
+            <Tarjeta etiqueta="Máximos anotadores">
               {anotadoras.length === 0 ? (
-                <Text style={styles.suave}>Aún no hay puntos asignados a jugadoras.</Text>
+                <Text style={styles.suave}>Aún no hay puntos asignados a jugadores.</Text>
               ) : (
                 anotadoras.map((j, i) => (
                   <FilaDato

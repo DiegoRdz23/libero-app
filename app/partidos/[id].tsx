@@ -78,7 +78,7 @@ export default function DetallePartidoScreen() {
 
       <Tarjeta etiqueta="Errores propios">
         {conErrores.length === 0 ? (
-          <Text style={styles.suave}>No se registraron errores con jugadora asignada.</Text>
+          <Text style={styles.suave}>No se registraron errores con jugador asignado.</Text>
         ) : (
           conErrores.map((j, i) => (
             <FilaDato
